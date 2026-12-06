@@ -1,6 +1,6 @@
 import {createAsyncThunk, createSlice, type PayloadAction} from "@reduxjs/toolkit";
 import type {IMovie} from "../../models/IMovie.ts";
-import {getMovie} from "../../services/api.service.tsx";
+import { getMoviesPage} from "../../services/api.service.tsx";
 import type {IResponseMovieBases} from "../../models/IResponseMovieBases.ts";
 
 type movieSliceType={
@@ -17,11 +17,13 @@ type movieSliceType={
      sortOrder: ""// сортування ще не вибране.
  };
 //Створюю асинхронну дію loadUsers за допомогою createAsyncThunk.-яка виконує запити до сервера,формує стани pending, fulfilled, rejected та повертає отримані дані або помилку
+
 export const loadMovies=createAsyncThunk(
     "movieSlice/loadMovies",//
-    async (_, thunkAPI) => {
+    async (page: number, thunkAPI) => {
         try{
-            const movies= await getMovie()
+            const movies= await getMoviesPage(page);
+
             return thunkAPI.fulfillWithValue(movies);
         }
         catch(error){
@@ -35,11 +37,12 @@ export const movieSlice = createSlice({
     name: "movieSlice",
     initialState: initMovieState,//початковий стан
     reducers: {},
+    //записує результат у сховище.
     extraReducers: builder =>{
         builder
             .addCase(loadMovies.fulfilled, (state, action: PayloadAction<IResponseMovieBases>) => {
                 state.movies = action.payload.results; //записуємо фільми;
-                state.totalPages = action.payload.total_pages;//записуємо загальну кількість сторінок;
+                state.totalPages = Math.min(action.payload.total_pages, 500);;//записуємо загальну кількість сторінок;
                 state.currentPage = action.payload.page;//записуємо поточну сторінку.
             })
             .addCase(loadMovies.rejected,(state,action)=>{
