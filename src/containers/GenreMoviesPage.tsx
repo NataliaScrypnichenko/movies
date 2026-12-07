@@ -3,6 +3,7 @@ const GenreMoviesPage = () => {
     return (
         <div>
             GenreMoviesPage
+            {/*<GenreMovies/>*/}
         </div>
     );
 };

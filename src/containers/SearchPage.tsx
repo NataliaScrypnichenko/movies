@@ -1,9 +1,10 @@
+import SearchMovies from "../components/searchMovies/SearchMovies.tsx";
 
 
 const SearchPage = () => {
     return (
         <div>
-            SearchPage
+            <SearchMovies/>
         </div>
     );
 };

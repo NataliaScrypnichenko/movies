@@ -18,7 +18,9 @@ const PaginationComponent = ({totalPages}: PropsType) => {
             <button
                 disabled={currentPage === 1}
                 onClick={() => {
-                    setQuery({page: (currentPage - 1).toString()});
+                    setQuery({
+                        query: query.get("query") || ""
+                        ,page: (currentPage - 1).toString()});
                 }}
             >
                 Prev
@@ -28,7 +30,10 @@ const PaginationComponent = ({totalPages}: PropsType) => {
                 disabled={totalPages === 0 || currentPage >= totalPages}
                 onClick={() => {
                     if (currentPage < totalPages) {
-                        setQuery({page: (currentPage + 1).toString()});
+                        setQuery({
+                            query: query.get("query") || "",
+                            page: (currentPage + 1).toString()
+                        });
                     }
                 }}
             >
