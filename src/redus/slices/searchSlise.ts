@@ -25,7 +25,7 @@ const initMovieState: searchSliceType = {
     sortOrder: ""
 };
 
-// Асинхронна дія пошуку
+// формую асинхронну дію loadSearch за допомогою createAsyncThunk - формує запит до сервера
 export const loadSearch = createAsyncThunk(
     "searchSlice/loadSearch",
     async ({query, page}: SearchParamsType, thunkAPI) => {
@@ -41,9 +41,9 @@ export const loadSearch = createAsyncThunk(
     }
 );
 
-// Створення пошукового slice
+// створюю  slice searchSlice
 export const searchSlice = createSlice({
-    name: "searchSlice",
+    name: "searchSlice/loadSearch",
     initialState: initMovieState,
         reducers: {
             clearSearch: (state) => {
@@ -66,5 +66,5 @@ export const searchSlice = createSlice({
     }
 });
 
-// Експорт дій
+// // Об'єдную actions зі Slice та асинхронну дію loadMovie
 export const searchSliceActions = {...searchSlice.actions, loadSearch};

@@ -53,6 +53,7 @@ export const movieSlice = createSlice({
     }
 });
 
+// Об'єдную actions зі Slice та асинхронну дію loadMovie
 export const movieSliceActions={
     ...movieSlice.actions,loadMovies
 };
