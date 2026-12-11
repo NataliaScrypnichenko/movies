@@ -1,9 +1,9 @@
+import GenreMovies from "../components/genreBadge/GenreMovies.tsx";
 
 const GenreMoviesPage = () => {
     return (
         <div>
-            GenreMoviesPage
-            {/*<GenreMovies/>*/}
+            <GenreMovies/>
         </div>
     );
 };

@@ -1,7 +1,5 @@
 import {useSearchParams} from "react-router-dom";
 import {useEffect, useState} from "react";
-import type {IGenre} from "../../models/IGenre.ts";
-import {getGenresMovie} from "../../services/api.service.tsx";
 import PaginationComponent from "../../paginations/PaginationComponent.tsx";
 import MoviesListCard from "../moviesListCard/MoviesListCard.tsx";
 import {useAppSelector} from "../../redus/hook/useAppSelector.tsx";
@@ -26,27 +24,17 @@ export const MoviesList = () => {
     // Вона дозволяє відправляти звичайні та асинхронні дії до Redux Store.
     const dispatch = useAppDispatch();
 
-    // Зберігаю масив жанрів
-    const [genres, setGenres] = useState<IGenre[]>([]);
-
     // Зберігаю вибраний напрямок сортування
     const [sortOrderMovies, setSortOrderMovies] = useState<string>(" ");
 
     // Зберігаю стан відкриття списку сортування
-    const [showSort, setShowSort] = useState<boolean>(false);
+    const [sort, setSort] = useState<boolean>(false);
 
     // Завантажую фільми відповідно до номера сторінки
     useEffect(() => {
         dispatch(movieSliceActions.loadMovies(currentPage))
 
     }, [currentPage]);
-
-    // Завантажую жанри фільмів
-    useEffect(() => {
-        getGenresMovie().then(value => {
-            setGenres(value.genres);
-        });
-    }, []);
 
     // Створюю копію масиву фільмів для сортування
     const sortedMovies = [...movies].sort((a, b) => {
@@ -66,30 +54,30 @@ export const MoviesList = () => {
     });
 
     return (
-        <div className="movies-list">
+        <div>
 
-            <div className="sort-buttons">
+            <div>
 
                 {/* Кнопка відкриття та закриття списку */}
-                <button onClick={() => setShowSort(!showSort)}>
+                <button onClick={() => setSort(!sort)}>
                     Sort
                 </button>
 
                 {/* Показую варіанти сортування, якщо список відкритий */}
                 {
-                    showSort &&
-                    <div className="sort-options">
+                    sort &&
+                    <div>
 
                         <button onClick={() => {
                             setSortOrderMovies("desc");
-                            setShowSort(false);
+                            setSort(false);
                         }}>
                             Rating ↓
                         </button>
 
                         <button onClick={() => {
                             setSortOrderMovies("asc");
-                            setShowSort(false);
+                            setSort(false);
                         }}>
                             Rating ↑
                         </button>
@@ -101,11 +89,7 @@ export const MoviesList = () => {
 
             {
                 sortedMovies.map((movie) =>
-                    <MoviesListCard
-                        key={movie.id}
-                        movie={movie}
-                        genres={genres}
-                    />
+                    <MoviesListCard key={movie.id} movie={movie}/>
                 )
             }
 

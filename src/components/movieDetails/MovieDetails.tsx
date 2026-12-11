@@ -31,14 +31,14 @@ const MovieDetailsComponent = () => {
     };
 
     return (
-        <div className="movie-details">
-            <div className="movie-details-poster">
+        <div >
+            <div>
                 {
                     poster && <PosterPreview poster_path={poster} id={movie.id} />
                 }
             </div>
 
-            <div className="movie-details-info">
+            <div>
                 <h2>{movie.title}</h2>
 
                 <p><strong>ID:</strong> {movie.id}</p>

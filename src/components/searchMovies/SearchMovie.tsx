@@ -10,11 +10,11 @@ type PropsType = {
     genres: IGenre[];
 };
 
-const SearchMovie: FC<PropsType> = ({movies, genres}) => {
+const SearchMovie: FC<PropsType> = ({movies}) => {
     return (
         <div className="movies-list">
             {movies.map((movie) =>
-                <MoviesListCard key={movie.id} movie={movie} genres={genres}/>
+                <MoviesListCard key={movie.id} movie={movie}/>
             )}
         </div>
     );

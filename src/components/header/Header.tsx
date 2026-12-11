@@ -6,6 +6,7 @@ import {useForm} from "react-hook-form";
 import {joiResolver} from "@hookform/resolvers/joi";
 import movieValidator from "../../validators/movie.validator.ts";
 import UserInfo from "../userInfo/UserInfo.tsx";
+import GenreBadge from "../genreBadge/GenreBadge.tsx";
 
 interface IFromMovie {
     query: string;
@@ -68,7 +69,7 @@ const Header = () => {
                     </button>
                 </form>
 
-                {/*<GenreBadge/>*/}
+                <GenreBadge/>
             </div>
         </div>
     );

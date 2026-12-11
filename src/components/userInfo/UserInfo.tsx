@@ -8,7 +8,7 @@ type PropsType = {
 
 const UserInfo: FC<PropsType> = ({username}) => {
     return (
-        <div className="user-info">
+        <div>
             {username.charAt(0).toUpperCase()}
         </div>
     );

@@ -14,15 +14,15 @@ const PosterPreview:FC<PropsTypeMovie> = ({ poster_path,id}) => {
     const poster =poster_path ? getPosterUrl(poster_path): null
 
     return (
-        <div className={"poster-card"}>
+        <div>
         {
             poster &&
-        <Link to={`/movie/${id}`}>
-    <img src={poster}  alt="Movie poster"/>
-        </Link>
-}
-    </div>
-);
+          <Link to={`/movie/${id}`}>
+                <img src={poster}  alt="Movie poster"/>
+          </Link>
+        }
+       </div>
+    );
 };
 
 export default PosterPreview;
