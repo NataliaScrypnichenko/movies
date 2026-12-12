@@ -1,7 +1,5 @@
 import {useSearchParams} from "react-router-dom";
-import {useEffect, useState} from "react";
-import type {IGenre} from "../../models/IGenre.ts";
-import {getGenresMovie } from "../../services/api.service.tsx";
+import {useEffect} from "react";
 import {useAppSelector} from "../../redus/hook/useAppSelector.tsx";
 import {useAppDispatch} from "../../redus/hook/useAppDispatch.tsx";
 import {searchSliceActions} from "../../redus/slices/searchSlise.ts";
@@ -10,31 +8,25 @@ import PaginationComponent from "../../paginations/PaginationComponent.tsx";
 
 const SearchMovies = () => {
 
-    // Отримую параметри з URL
+    // Отримую параметри пошуку з URL
     const [searchParams] = useSearchParams();
 
-    // Отримую пошуковий запит
+    // Отримую пошуковий запит-слово
     const query = searchParams.get("query") || "";
 
     // Отримую номер сторінки з URL
     const currentPage = Number(searchParams.get("page") || 1);
 
     // Отримую кількість сторінок із Redux
-    const totalPages = useAppSelector(state => state.searchStoreSlice.totalPages);
+    const totalPages = useAppSelector(state =>
+        state.searchStoreSlice.totalPages);
 
     // Отримаю знайдені фільми з Redux
-    const movies = useAppSelector(state => state.searchStoreSlice.movies);
+    const movies = useAppSelector(state =>
+        state.searchStoreSlice.movies);
+
+    // Створюю dispatch для відправлення дій до Redux Store.
     const dispatch = useAppDispatch();
-
-    const [genres, setGenres] = useState<IGenre[]>([]);
-
-
-    // Завантажую жанри один раз
-    useEffect(() => {
-        getGenresMovie().then(value => {
-            setGenres(value.genres);
-        });
-    }, []);
 
     // Виконую пошук, коли змінюється запит або сторінка
     useEffect(() => {
@@ -44,8 +36,7 @@ const SearchMovies = () => {
             dispatch(searchSliceActions.clearSearch());
             return;
         }
-
-        // Передаємо в thunk пошуковий запит і номер сторінки
+        // Передаю пошукове слово та номер сторінки в асинхронну дію.
         dispatch(searchSliceActions.loadSearch({
             query: query,
             page: currentPage
@@ -55,9 +46,11 @@ const SearchMovies = () => {
 
     return (
         <div>
-            <SearchMovie movies={movies} genres={genres}/>
+
+            <SearchMovie movies={movies}/>
 
             <PaginationComponent totalPages={totalPages}/>
+
         </div>
     );
 };

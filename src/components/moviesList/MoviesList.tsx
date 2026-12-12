@@ -8,10 +8,10 @@ import {movieSliceActions} from "../../redus/slices/movieSlice.ts";
 
 export const MoviesList = () => {
 
-    // Отримую параметри сторінки з URL
+    //отримаю параметри запиту з URL
     const [query] = useSearchParams({page:'1'});
 
-    // Отримую номер поточної сторінки з URL
+    // Отримую параметри запиту з URL та встановлюю сторінку 1 за замовчуванням..
     const currentPage = Number(query.get('page') || 1);
 
     //отримаю загальну кількість сторінок, щоб користувач не міг перейти за межі доступних сторінок.
@@ -20,8 +20,7 @@ export const MoviesList = () => {
     // отримаю масив фільмів із Redux
     const movies = useAppSelector(state => state.movieStoreSlice.movies);
 
-    // За допомогою useAppDispatch отримую функцію dispatch.
-    // Вона дозволяє відправляти звичайні та асинхронні дії до Redux Store.
+    //  Створюю типізований dispatch, за допомогою якого відправляю дії (actions) до Redux Store.
     const dispatch = useAppDispatch();
 
     // Зберігаю вибраний напрямок сортування

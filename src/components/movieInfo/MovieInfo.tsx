@@ -1,17 +1,23 @@
-// Назва, опис та інформація про фільм.
 import type {FC} from "react"
+import GenreBadge from "../genreBadge/GenreBadge.tsx";
 
+// Описую властивості компонента.
 type PropsTypeMovieOverview = {
-    overview: string | null;
+    overview: string | null;// отримую опис фільму.
+    label: string;//отримую підпис інформації.
+    genre_ids?: number[];// отримаю жанри
 };
 
-const MovieInfo:FC< PropsTypeMovieOverview> = ({overview}) => {
+// Отримую через props назву, опис та жанри фільму
+const MovieInfo:FC< PropsTypeMovieOverview> = ({genre_ids,overview,label}) => {
 
     return (
         <div>
-            {
-                overview &&  <p>{overview}</p>
-            }
+            <h3>{label}</h3>
+
+            { overview &&  <p>{overview}</p> }
+
+            <GenreBadge genre_ids={genre_ids}/>
         </div>
     );
 };

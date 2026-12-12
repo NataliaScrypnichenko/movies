@@ -66,5 +66,3 @@ const MovieDetailsComponent = () => {
 };
 
 export default MovieDetailsComponent;
-//На сторінці MovieDetailsPage ти зможеш отримати цей ID через useParams()
-// і завантажити інформацію про конкретний фільм.

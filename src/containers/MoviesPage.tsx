@@ -3,8 +3,9 @@ import MoviesList from "../components/moviesList/MoviesList.tsx";
 const MoviesPage = () => {
     return (
         <div>
-            MoviesPage
+
             <MoviesList/>
+
         </div>
     );
 };

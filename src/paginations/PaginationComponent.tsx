@@ -1,21 +1,25 @@
 import { useSearchParams } from "react-router-dom";
 
+// Описую props, через які отримую загальну кількість сторінок.
 type PropsType = {
     totalPages: number;
 };
 
 const PaginationComponent = ({totalPages}: PropsType) => {
 
+    // Отримую параметри з URL і створюю можливість їх змінювати.
     const [query, setQuery] = useSearchParams({page: '1'});
+
    //отримаю номер поточної сторінки з адресного рядка браузера і перетворюю його на число.і перша сторінка по замовчу
     const currentPage = Number(query.get('page') || 1);
 
+    // console.log(currentPage);
+    // console.log(totalPages);
 
-    console.log(currentPage);
-    console.log(totalPages);
     return (
         <div>
             <button
+                // Вимикаю кнопку Prev, якщо перебуваю на першій сторінці.
                 disabled={currentPage === 1}
                 onClick={() => {
                     setQuery({
@@ -27,6 +31,8 @@ const PaginationComponent = ({totalPages}: PropsType) => {
             </button>
 
             <button
+               // Вимикаю кнопку Next, якщо сторінок немає
+                // або я вже перебуваю на останній сторінці.
                 disabled={totalPages === 0 || currentPage >= totalPages}
                 onClick={() => {
                     if (currentPage < totalPages) {

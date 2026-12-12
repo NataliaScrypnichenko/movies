@@ -1,7 +1,4 @@
-// Верхня частина сайту. Логотип, меню, пошук.сортування
-// UserInfo	Маленьке коло з іменем користувача.
-//описую, які дані будуть у формі.
-import {useNavigate} from "react-router-dom";
+import {useNavigate, useSearchParams} from "react-router-dom";
 import {useForm} from "react-hook-form";
 import {joiResolver} from "@hookform/resolvers/joi";
 import movieValidator from "../../validators/movie.validator.ts";
@@ -13,28 +10,28 @@ interface IFromMovie {
 };
 
 const Header = () => {
-//за допомоги хука буду переходити на іншу сторінку
+
+     //Створюю функцію для переходу на іншу сторінку.
     const navigate = useNavigate();
-    //register-Реєструє поле форми та зв'язує його з react-hook-form
-    //handleSubmit-Обробляє відправлення форму та запускає перевірку
-    //errors-Містить помилки валідації..isValid-Показує, чи пройшла форма перевірку
+
+    // Отримую параметри з адресного рядка браузера.
+    const [searchParams] = useSearchParams();
+
+     // Отримую пошукове слово з URL.
+    const searchQuery = searchParams.get("query") || "";
+
+    // Використовую хук для роботи з формою.
     const {register, handleSubmit, formState: {errors, isValid}} =
-        //викликаю хук і передаю йому тип даних які буде приймати
         useForm<IFromMovie>({
-            // вібувається перевірка і приводі даних можна побачити помилку
-            mode: 'all',
-            // передаю валідатор де прописані правила воду даних
-            resolver: joiResolver(movieValidator)
+            mode: 'all', // Перевіряю введені дані під час введення.
+            resolver: joiResolver(movieValidator), // Підключаю валідатор для перевірки введених даних
+            defaultValues: {query: searchQuery} // Встановлюю початкове значення поля з URL.
         });
 
-
-    //Створюю функцію обробки пошукую
-    // Ця функція виконається після успішної перевірки форми та її відправлення.
-//data — це об'єкт із введеними користувачем даними.
+    // Створюю функцію для обробки пошукового запиту.
     const onSearchSubmit = (data: IFromMovie) => {
-        //переход на сторінку пошуку data.query — текст, який ввів користувач.
-        //encodeURIComponent-перетворює спеціальні символи та пробіли у формат,
-        // який можна безпечно передавати через URL
+
+        /// Переводжу користувача на сторінку пошуку та передаю введене слово через URL.
         navigate(`/search?query=${encodeURIComponent(data.query)}`);
     };
 
@@ -42,34 +39,28 @@ const Header = () => {
     return (
         <div>
             <UserInfo username="Natalia"/>
+
             <h1>Discover Movies</h1>
+
             <div>
-                {/*Форма запускає handleSubmit.handleSubmit перевіряє введені дані через Joi.
-                 Якщо дані правильні — викликається onSearchSubmit.
-                 Якщо є помилки — вони записуються в errors, а перехід на сторінку пошуку не відбувається.
-                 handleSubmit — це посередник між формою та функцією onSearchSubmit.*/}
+                {/* Створюю форму пошуку та обробляю її відправлення. */}
                 <form onSubmit={handleSubmit(onSearchSubmit)}>
-                    {/*register("query")-реєструє поле введення у react-hook-form.
-                    Він повертає необхідні властивості та обробники, які потрібні для роботи з полем.
-                    ...= Він розгортає ці властивості безпосередньо в компоненті input
-                    Завдяки цьому react-hook-form знає:яке поле заповнює користувач i що водить,
-                    що змінює і коли поле втрачає фокус*/}
-                    <input
-                        type="text"
-                        placeholder="Search..."
-                        {...register("query")}
-                    />
-                    {/*виводиться поле про помилку*/}
+
+                    {/* Реєструю поле введення пошукового слова. */}
+                    <input type="text" placeholder="Search..." {...register("query")}/>
+
+                    {/* Відображаю повідомлення, якщо введені дані неправильні. */}
                     {errors.query && <p>{errors.query.message}</p>}
-                    {/* type="submit"= кнопка відправляє форму.
-                    disabled={!isValid}-кнопка не дозволить відправити форму,
-                    поки введені дані не відповідають правилам валідатора*/}
+
+                    {/* Створюю кнопку пошуку та блокую її, якщо форма не пройшла перевірку. */}
                     <button type="submit" disabled={!isValid}>
                         Search
                     </button>
+
                 </form>
 
                 <GenreBadge/>
+
             </div>
         </div>
     );

@@ -1,4 +1,3 @@
-// Показує жанр у вигляді невеликої позначки.
 import {Link} from "react-router-dom";
 import {useEffect} from "react";
 import {useAppSelector} from "../../redus/hook/useAppSelector.tsx";
@@ -17,10 +16,10 @@ const GenreBadge = ({genre_ids}: PropsType) => {
         state => state.genreStoreSlice.genres
     );
 
-    // Створюю dispatch для відправлення дій у Redux.
+    // Створюю типізований dispatch, за допомогою якого відправляю дії (actions) до Redux Store.
     const dispatch = useAppDispatch();
 
-    // Перевіряємо, чи є жанри у сховищі.
+    // Перевіряю чи є жанри у сховищі.
     useEffect(() => {
         // Якщо масив порожній, то завантажуються жанри з API.
         if (genres.length === 0) {
@@ -38,7 +37,7 @@ const GenreBadge = ({genre_ids}: PropsType) => {
         currentGenres = genres.filter(genre =>
             genre_ids.includes(genre.id)
         );
-    }
+    };
 
     return (
         <div>
@@ -46,13 +45,11 @@ const GenreBadge = ({genre_ids}: PropsType) => {
             {
                 currentGenres.map(genre => (
 
-                    // Якщо є genre_ids, показуємо назву жанру.
-                    genre_ids
+                    // Якщо є genre_ids, показую назву жанру.
+                    genre_ids ? <span key={genre.id}> {genre.name} </span>
 
-                        ? <span key={genre.id}>{genre.name}</span>
-
-                        // Якщо genre_ids немає, створюємо посилання.
-                        : <Link key={genre.id} to={"/genre/" + genre.id}>{genre.name}</Link>
+                                // Якщо genre_ids немає, створюю посилання.
+                              : <Link key={genre.id} to={"/genre/" + genre.id}> {genre.name} </Link>
                 ))
             }
 

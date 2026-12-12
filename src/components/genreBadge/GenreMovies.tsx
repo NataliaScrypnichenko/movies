@@ -1,8 +1,6 @@
 import {useEffect, useState} from "react";
 import {useParams, useSearchParams} from "react-router-dom";
 import type {IMovie} from "../../models/IMovie.ts";
-
-import "./GenreMovies.css";
 import PaginationComponent from "../../paginations/PaginationComponent.tsx";
 import {getMoviesByGenre} from "../../services/api.service.tsx";
 import {useAppSelector} from "../../redus/hook/useAppSelector.tsx";
@@ -11,10 +9,10 @@ import {genreSliceActions} from "../../redus/slices/genreSlice.ts";
 import MoviesListCard from "../moviesListCard/MoviesListCard.tsx";
 
 const GenreMovies = () => {
-
+    // отримаю параметри запиту з URL
     const [query] = useSearchParams({page: "1"});
 
-    // Отримую номер сторінки з URL.
+    // Отримую параметри запиту з URL та встановлюю сторінку 1 за замовчуванням..
     const currentPage = Number(query.get("page") || 1);
 
     // Отримую ID жанру з адреси.
@@ -25,6 +23,7 @@ const GenreMovies = () => {
         state => state.genreStoreSlice.genres
     );
 
+   // Створюю типізований dispatch, за допомогою якого відправляю дії (actions) до Redux Store.
     const dispatch = useAppDispatch();
 
     // Якщо жанрів у сховищі немає, завантажую їх.
@@ -55,7 +54,7 @@ const GenreMovies = () => {
                     setTotalPages(Math.min(value.total_pages, 500));
                 })
                 .catch(error => {
-                    console.log("Помилка завантаження фільмів:", error);
+                    console.log("Error loading movies:", error);
                 });
         }
 
