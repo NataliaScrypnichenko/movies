@@ -2,7 +2,7 @@ import type {FC} from "react";
 import type {IMovie} from "../../models/IMovie.ts";
 import MoviesListCard from "../moviesListCard/MoviesListCard.tsx";
 
-// Описую props, які отримую від батьківського компонента.
+// Описую властивості (props), які повинен отримати компонент.
 type PropsType = {
     movies: IMovie[];
 };

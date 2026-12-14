@@ -3,7 +3,7 @@ import type {IMovie} from "../../models/IMovie.ts";
 import PosterPreview from "../posterPreview/PosterPreview.tsx";
 import MovieInfo from "../movieInfo/MovieInfo.tsx";
 import StarsRating from "../starsRating/StarsRating.tsx";
-// import {Link} from "react-router-dom";
+
 
 //// Описую властивості компонента.
 type MoviePropsType = {
@@ -15,7 +15,6 @@ type MoviePropsType = {
 const MoviesListCard: FC<MoviePropsType> = ({movie}) => {
 
     return (
-        // <Link to={`/movie/${id}`}> можливо зробити через className="movie-card"
            <div>
             {
                 // Отримую шлях до постера безпосередньо з movie.
@@ -34,7 +33,6 @@ const MoviesListCard: FC<MoviePropsType> = ({movie}) => {
             }
 
            </div>
-        // </Link>
     );
 };
 

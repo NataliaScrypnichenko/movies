@@ -5,61 +5,90 @@ import {getMovieById} from "../../services/api.service.tsx";
 import PosterPreview from "../posterPreview/PosterPreview.tsx";
 
 const MovieDetailsComponent = () => {
-    // дістаю {id} щоб з ним працювати можна було б
+    // Отримую параметр id з URL за допомогою useParams
     const {id}= useParams();
     console.log(id);
 
+    // Створюю стан movie для збереження отриманої інформації про фільм.
     const [movie, setMovie] = useState<IMovieDetails>();
 
-    //useState<string | null>(null) — створює стан для постера
+    //створюю стан для постера то б то зберігаю шлях до постера.
     const [poster, setPoster] = useState< string | null>(null);
 
+    //Отримую детальну інформацію про фільм за його id за допомогою API-запиту
     useEffect(() => {
         if (id){
             getMovieById(+id)
                 .then(value => {
-                    console.log(value)
                     setMovie(value)
                     setPoster(value.poster_path)//записує шлях до постера у стан.
                 })
         }
     }, [id]);
 
-    // Перевіряємо, чи отримали дані про фільм
+    // Перевіряю, чи отримані дані. Якщо ні — показую повідомлення про завантаження.
     if (!movie) {
         return <p>Loading...</p>;
     };
 
     return (
-        <div >
+        <div>
             <div>
                 {
-                    poster && <PosterPreview poster_path={poster} id={movie.id} />
+                  poster && <PosterPreview poster_path={poster} id={movie.id}/>
                 }
             </div>
 
             <div>
                 <h2>{movie.title}</h2>
 
-                <p><strong>ID:</strong> {movie.id}</p>
-                <p><strong>Original title:</strong> {movie.original_title}</p>
-                <p><strong>Language:</strong> {movie.original_language}</p>
-                <p><strong>Release date:</strong> {movie.release_date}</p>
+                <p>
+                    <strong>Original title:</strong> {movie.original_title}
+                </p>
 
-                <p><strong>Overview:</strong> {movie.overview}</p>
+                {movie.tagline && (
+                    <p>
+                        <strong>Tagline:</strong> {movie.tagline}
+                    </p>
+                )}
+
+                <p>
+                    <strong>Release date:</strong> {movie.release_date || "Unknown"}
+                </p>
+
+                <p>
+                    <strong>Language:</strong> {movie.original_language}
+                </p>
+
+                <p>
+                    <strong>Rating:</strong> {movie.vote_average} / 10
+                </p>
+
+                <p>
+                    <strong>Votes:</strong> {movie.vote_count}
+                </p>
+
+                <p>
+                    <strong>Overview:</strong> {movie.overview || "No description available"}
+                </p>
 
                 <p>
                     <strong>Genres:</strong>{" "}
                     {movie.genres.map(genre => genre.name).join(", ")}
                 </p>
 
-                <p><strong>Popularity:</strong> {movie.popularity}</p>
-                <p><strong>Rating:</strong> {movie.vote_average} / 10</p>
-                <p><strong>Votes:</strong> {movie.vote_count}</p>
+                <p>
+                    <strong>Runtime:</strong>{" "}
+                    {movie.runtime !== null
+                        ? `${Math.floor(movie.runtime / 60)} h ${movie.runtime % 60} min`
+                        : "Unknown"}
+                </p>
 
-                <p><strong>Adult:</strong> {movie.adult ? "Yes" : "No"}</p>
-                <p><strong>Video:</strong> {movie.video ? "Yes" : "No"}</p>
-                <p><strong>Backdrop:</strong> {movie.backdrop_path ? "Available" : "Not available"}</p>
+                <p>
+                    <strong>Status:</strong> {movie.status}
+                </p>
+
+
             </div>
         </div>
     );

@@ -8,16 +8,16 @@ import {movieSliceActions} from "../../redus/slices/movieSlice.ts";
 
 export const MoviesList = () => {
 
-    //отримаю параметри запиту з URL
+    //Отримую параметри запиту з URL
     const [query] = useSearchParams({page:'1'});
 
-    // Отримую параметри запиту з URL та встановлюю сторінку 1 за замовчуванням..
+    // Отримую номер поточної сторінки з URL та перетворюю його на число..
     const currentPage = Number(query.get('page') || 1);
 
     //отримаю загальну кількість сторінок, щоб користувач не міг перейти за межі доступних сторінок.
     const totalPages = useAppSelector(state => state.movieStoreSlice.totalPages);
 
-    // отримаю масив фільмів із Redux
+    // отримаю масив фільмів із Redux для відображення.
     const movies = useAppSelector(state => state.movieStoreSlice.movies);
 
     //  Створюю типізований dispatch, за допомогою якого відправляю дії (actions) до Redux Store.
@@ -26,16 +26,15 @@ export const MoviesList = () => {
     // Зберігаю вибраний напрямок сортування
     const [sortOrderMovies, setSortOrderMovies] = useState<string>(" ");
 
-    // Зберігаю стан відкриття списку сортування
+    // Зберігаю напрямок сортування фільмів: desc, asc або початковий порядок.
     const [sort, setSort] = useState<boolean>(false);
 
-    // Завантажую фільми відповідно до номера сторінки
+    // При зміні номера сторінки завантажую відповідні фільми через Redux
     useEffect(() => {
         dispatch(movieSliceActions.loadMovies(currentPage))
-
     }, [currentPage]);
 
-    // Створюю копію масиву фільмів для сортування
+    // Створюю копію масиву фільмів для сортування для того, щоб не змінювати початковий масив у Redux.
     const sortedMovies = [...movies].sort((a, b) => {
 
         // Сортую від більшого рейтингу до меншого
@@ -71,14 +70,14 @@ export const MoviesList = () => {
                             setSortOrderMovies("desc");
                             setSort(false);
                         }}>
-                            Rating ↓
+                           descending
                         </button>
 
                         <button onClick={() => {
                             setSortOrderMovies("asc");
                             setSort(false);
                         }}>
-                            Rating ↑
+                            ascending
                         </button>
 
                     </div>

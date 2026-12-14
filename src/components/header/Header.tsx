@@ -5,6 +5,7 @@ import movieValidator from "../../validators/movie.validator.ts";
 import UserInfo from "../userInfo/UserInfo.tsx";
 import GenreBadge from "../genreBadge/GenreBadge.tsx";
 
+// Описую властивості (props), які повинен отримати компонент.
 interface IFromMovie {
     query: string;
 };

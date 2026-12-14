@@ -33,7 +33,7 @@ const GenreMovies = () => {
         }
     }, [genres.length, dispatch]);
 
-    // Створюю стан для фільмів.
+    // Створюю стан movie для збереження отриманої інформації про фільм.
     const [movies, setMovies] = useState<IMovie[]>([]);
 
     // Створюю стан для кількості сторінок цього жанру.

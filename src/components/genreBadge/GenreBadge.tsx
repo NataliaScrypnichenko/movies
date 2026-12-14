@@ -4,7 +4,7 @@ import {useAppSelector} from "../../redus/hook/useAppSelector.tsx";
 import {useAppDispatch} from "../../redus/hook/useAppDispatch.tsx";
 import {genreSliceActions} from "../../redus/slices/genreSlice.ts";
 
-// Описую властивості компонента.
+// Описую властивості (props), які повинен отримати компонент.
 type PropsType = {
     genre_ids?: number[];
 };
