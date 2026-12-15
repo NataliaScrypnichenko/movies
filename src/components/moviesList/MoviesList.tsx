@@ -5,6 +5,8 @@ import MoviesListCard from "../moviesListCard/MoviesListCard.tsx";
 import {useAppSelector} from "../../redus/hook/useAppSelector.tsx";
 import {useAppDispatch} from "../../redus/hook/useAppDispatch.tsx";
 import {movieSliceActions} from "../../redus/slices/movieSlice.ts";
+import SortMovies from "../sortMovies/SortMovies.tsx";
+
 
 export const MoviesList = () => {
 
@@ -24,7 +26,7 @@ export const MoviesList = () => {
     const dispatch = useAppDispatch();
 
     // Зберігаю вибраний напрямок сортування
-    const [sortOrderMovies, setSortOrderMovies] = useState<string>(" ");
+    const [sortOrderMovies, setSortOrderMovies] = useState<string>("");
 
     // Зберігаю напрямок сортування фільмів: desc, asc або початковий порядок.
     const [sort, setSort] = useState<boolean>(false);
@@ -52,36 +54,18 @@ export const MoviesList = () => {
     });
 
     return (
-        <div>
+        <div  >
 
             <div>
 
-                {/* Кнопка відкриття та закриття списку */}
-                <button onClick={() => setSort(!sort)}>
-                    Sort
-                </button>
-
-                {/* Показую варіанти сортування, якщо список відкритий */}
-                {
-                    sort &&
-                    <div>
-
-                        <button onClick={() => {
-                            setSortOrderMovies("desc");
-                            setSort(false);
-                        }}>
-                           descending
-                        </button>
-
-                        <button onClick={() => {
-                            setSortOrderMovies("asc");
-                            setSort(false);
-                        }}>
-                            ascending
-                        </button>
-
-                    </div>
-                }
+                <SortMovies
+                    sort={sort}
+                    onToggleSort={() => setSort(!sort)}
+                    onSortChange={(order) => {
+                        setSortOrderMovies(order);
+                        setSort(false);
+                    }}
+                />
 
             </div>
 

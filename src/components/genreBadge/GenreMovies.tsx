@@ -7,6 +7,7 @@ import {useAppSelector} from "../../redus/hook/useAppSelector.tsx";
 import {useAppDispatch} from "../../redus/hook/useAppDispatch.tsx";
 import {genreSliceActions} from "../../redus/slices/genreSlice.ts";
 import MoviesListCard from "../moviesListCard/MoviesListCard.tsx";
+import SortMovies from "../sortMovies/SortMovies.tsx";
 
 const GenreMovies = () => {
     // отримаю параметри запиту з URL
@@ -60,16 +61,47 @@ const GenreMovies = () => {
 
     }, [id, currentPage]);
 
+    // Зберігаю вибраний напрямок сортування
+    const [sortOrderMovies, setSortOrderMovies] = useState<string>("");
+
+    // Зберігаю напрямок сортування фільмів: desc, asc або початковий порядок.
+    const [sort, setSort] = useState<boolean>(false);
+
+    // Створюю копію масиву фільмів для сортування для того, щоб не змінювати початковий масив у Redux
+    const sortedMovies = [...movies].sort((a, b) => {
+
+        if (sortOrderMovies === "desc") {
+            return b.vote_average - a.vote_average;
+        }
+
+        if (sortOrderMovies === "asc") {
+            return a.vote_average - b.vote_average;
+        }
+
+        return 0;
+    });
+
     return (
         <div>
+            <div>
 
+                <SortMovies
+                    sort={sort}
+                    onToggleSort={() => setSort(!sort)}
+                    onSortChange={(order) => {
+                        setSortOrderMovies(order);
+                        setSort(false);
+                    }}
+                />
+
+            </div>
             <h2>
                 {currentGenre ? currentGenre.name + " Movies" : "Loading genre..."}
             </h2>
 
             <div>
                 {
-                    movies.map(movie => (<MoviesListCard key={movie.id} movie={movie}/>))
+                    sortedMovies.map(movie => (<MoviesListCard key={movie.id} movie={movie}/>))
                 }
             </div>
 

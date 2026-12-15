@@ -38,12 +38,12 @@ const Header = () => {
 
 
     return (
-        <div>
+        <div  className="header">
             <UserInfo username="Natalia"/>
 
             <h1>Discover Movies</h1>
 
-            <div>
+            <div className="search-container">
                 {/* Створюю форму пошуку та обробляю її відправлення. */}
                 <form onSubmit={handleSubmit(onSearchSubmit)}>
 
