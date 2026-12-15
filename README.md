@@ -1,75 +1,83 @@
-# React + TypeScript + Vite
+## Запуск проєкту
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Movies
+Для запуску мого проєкту необхідно виконати такі дії:
 
-Currently, two official plugins are available:
+1. Відкрити проєкт в IntelliJ IDEA.
+2. У кореневій папці проєкту є створений файл `.env` туди потрібно вставити токен.
+4. Додати у файл `.env` змінну для токена TMDB API:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+VITE_TMDB_TOKEN=вставити_токен
+ ось він
+(  eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI3MGM3MTU2ODkwNDgzNDJmY2RiYmEyMTE2OWViZGJlMSIsIm5iZiI6MTc5MzcwODIyNi41OTEsInN1YiI6IjZhZTlkMGMyYmZkZDc1MTQ2OWJhNDRiNCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.YHqcNm98nbsKF_GDc_1ywhLr59yanqNviZxzxtHFvo0
+)
+Після запуску Vite відкриває локальну адресу проєкту в браузері.
 
-## React Compiler
+У своєму проєкті я використовую Redux Toolkit для централізованого зберігання даних та керування станом застосунку.
+## Redux Store (сховище даних)
+Я створила три Slice, кожен із яких відповідає за свою частину даних:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 1. movieSlice
+Відповідає за отримання та зберігання списку всіх фільмів.
+- `loadMovies` — асинхронна дія для завантаження фільмів із TMDB API.
+- Зберігає список фільмів, загальну кількість сторінок і номер поточної сторінки.
 
-## Expanding the ESLint configuration
+### 2. genreSlice
+Відповідає за отримання та зберігання списку жанрів.
+- `loadGenre` — асинхронна дія для завантаження жанрів із TMDB API.
+- Зберігає отриманий масив жанрів.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 3. searchSlice
+Відповідає за отримання та зберігання результатів пошуку фільмів.
+- `loadSearch` — асинхронна дія для пошуку фільмів за назвою та номером сторінки.
+- Зберігає знайдені фільми, загальну кількість сторінок і номер поточної сторінки.
+- `clearSearch` — очищає попередні результати пошуку.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Для отримання даних із сервера я використовую `createAsyncThunk`, а за збереження даних та обробку результатів асинхронних запитів відповідають `createSlice` і `extraReducers`.
+Усі три Slice я об'єднала в загальне сховище Redux Store. 
+Для доступу до сховища в компонентах використовую створені хуки `useAppDispatch` та `useAppSelector`.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Функціонал сторінок
+У своєму проєкті я використовую React Router для навігації між сторінками.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Головна сторінка — `/`
+На головній сторінці я відображаю список фільмів, отриманих із TMDB API.
+На сторінці реалізовано:
+- відображення карток фільмів із постером, назвою, описом, рейтингом і жанрами;
+- сортування фільмів за рейтингом у порядку спадання та зростання;
+- пагінацію для переходу між сторінками зі списком фільмів.
 
-```
+### 2. Сторінка фільму — `/movie/:id`
+На цій сторінці я відображаю детальну інформацію про вибраний фільм.
+Для переходу на сторінку потрібно натиснути на картку фільму.
+Я відображаю:
+- постер фільму;
+- назву та оригінальну назву;
+- дату виходу;
+- рейтинг і кількість голосів;
+- опис фільму;
+- жанри;
+- тривалість та іншу інформацію про фільм.
+Ідентифікатор фільму (`id`) я отримую з URL і використовую для запиту до TMDB API.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### 3. Сторінка жанрів — `/genre/:id`
+На цій сторінці я відображаю фільми вибраного жанру.
+У верхній частині Header знаходиться список жанрів. Після натискання на жанр відкривається сторінка з фільмами, які належать до цього жанру.
+На сторінці реалізовано:
+- відображення назви вибраного жанру;
+- список фільмів відповідного жанру;
+- сортування за рейтингом;
+- пагінацію.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 4. Сторінка пошуку — `/search`
+На цій сторінці я відображаю результати пошуку фільмів за назвою.
+У Header знаходиться поле пошуку. Користувач вводить назву фільму та натискає кнопку Search.
+На сторінці реалізовано:
+- пошук фільмів за повною або частковою назвою;
+- відображення знайдених фільмів у вигляді карток;
+- сортування за рейтингом;
+- пагінацію результатів пошуку.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+## Загальна навігація
+Компонент Header відображається на всіх сторінках проєкту. Він містить назву застосунку, 
+інформацію про користувача, поле пошуку та список жанрів.

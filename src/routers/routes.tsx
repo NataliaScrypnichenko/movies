@@ -8,12 +8,12 @@ import SearchPage from "../containers/SearchPage.tsx";
 
  export const routes =createBrowserRouter([
      {
-         path:"/",element:<App/>,children:[
+         path:"/",element:<App/>,children:[// головна сторінка
              {index:true,element:<MoviesPage/>},
-             {path:'movie', element:<MoviesPage/>},
-             {path:'movie/:id', element:<MovieDetailsPage />},
-             {path: 'genre/:id', element: <GenreMoviesPage/>},
-             {path:'search', element:<SearchPage/>}
+             {path:'movie', element:<MoviesPage/>},// всі фільми
+             {path:'movie/:id', element:<MovieDetailsPage />},// сторінка фільму детальна
+             {path: 'genre/:id', element: <GenreMoviesPage/>},//сторінка жанрів
+             {path:'search', element:<SearchPage/>}// сторінка пошуку
          ]
      },
 ])
