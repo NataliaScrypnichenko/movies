@@ -3,6 +3,7 @@ import {useEffect, useState} from "react";
 import type {IMovieDetails} from "../../models/IMovieDetails.ts";
 import {getMovieById} from "../../services/api.service.tsx";
 import PosterPreview from "../posterPreview/PosterPreview.tsx";
+import "./MovieDetails.css"
 
 const MovieDetailsComponent = () => {
     // Отримую параметр id з URL за допомогою useParams
@@ -32,15 +33,15 @@ const MovieDetailsComponent = () => {
     };
 
     return (
-        <div>
-            <div>
+        <div className="movie-details">
+            <div className="details-poster" >
                 {
                   poster && <PosterPreview poster_path={poster} id={movie.id}/>
                 }
             </div>
 
-            <div>
-                <h2>{movie.title}</h2>
+            <div  className="details-info" >
+                <h2 className="details-title">{movie.title}</h2>
 
                 <p>
                     <strong>Original title:</strong> {movie.original_title}

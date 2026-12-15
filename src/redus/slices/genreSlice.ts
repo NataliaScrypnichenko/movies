@@ -2,7 +2,7 @@ import {createAsyncThunk, createSlice} from "@reduxjs/toolkit";
 import type {IGenre} from "../../models/IGenre.ts";
 import {getGenresMovie} from "../../services/api.service.tsx";
 
-//описую, які дані будуть зберігатися в сховищі.
+// Описую тип даних, які будуть зберігатися у стані genreSlice.
 type initGenreStateType = {
     genres: IGenre[];
 };
@@ -18,6 +18,7 @@ export const loadGenre = createAsyncThunk(
     // отримую всі жанри.
     async (_, thunkAPI) => {
         try {
+            // Отримую список жанрів із сервера.
             const genres = await getGenresMovie();
 
             // Повертаю отримані дані.
@@ -40,11 +41,11 @@ export const genreSlice = createSlice({
     reducers: {},
     extraReducers: builder => {
         builder
-            // коли API успішно повернув жанри.
+           // Записую отриманий масив жанрів у сховище..
             .addCase(loadGenre.fulfilled, (state, action) => {
                 state.genres = action.payload.genres;
             })
-            // якщо запит завершився помилкою.
+            // обробляю якщо запит завершився помилкою.
             .addCase(loadGenre.rejected, (state, action) => {
                  console.log(state);
                 console.log(action.payload);
@@ -53,5 +54,5 @@ export const genreSlice = createSlice({
     }
 });
 
-// Експортую дії genreSlice.
+// об'єдную звичайні дії зі Slice та асинхронну дію loadGenre
 export const genreSliceActions = {...genreSlice.actions, loadGenre};

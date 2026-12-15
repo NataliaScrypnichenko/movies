@@ -1,4 +1,5 @@
 import type {FC} from "react";
+import "./StarsRating.css"
 
 // Описую властивості (props), які отримує компонент
 type PropsTypeMovieRating = {
@@ -17,13 +18,13 @@ const StarsRating: FC<PropsTypeMovieRating> = ({vote_average}) => {
     };
 
     return (
-        <div>
+        <div className="stars-rating">
 
             {
                 /// Створюю масив із 5 чисел та за допомогою map перебираю його,
                 // створюючи 5 елементів span для відображення зірок.
                 [1, 2, 3, 4, 5].map((star, index) => (
-                    <span key={star}>
+                    <span className="star" key={star}>
                         {/* якщо index менший за кількість зірок — показуємо заповнену зірку, інакше — порожню зірку */}
                         {index < starsCount ? "★" : "☆"}
                     </span>

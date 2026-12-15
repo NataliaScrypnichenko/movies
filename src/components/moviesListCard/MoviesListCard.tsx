@@ -3,7 +3,7 @@ import type {IMovie} from "../../models/IMovie.ts";
 import PosterPreview from "../posterPreview/PosterPreview.tsx";
 import MovieInfo from "../movieInfo/MovieInfo.tsx";
 import StarsRating from "../starsRating/StarsRating.tsx";
-
+import "./MoviesListCard.css"
 
 //// Описую властивості компонента.
 type MoviePropsType = {
@@ -15,7 +15,7 @@ type MoviePropsType = {
 const MoviesListCard: FC<MoviePropsType> = ({movie}) => {
 
     return (
-           <div>
+           <div className="movie-card" >
             {
                 // Отримую шлях до постера безпосередньо з movie.
                 movie.poster_path &&

@@ -1,5 +1,6 @@
 import type {FC} from "react"
 import GenreBadge from "../genreBadge/GenreBadge.tsx";
+import "./MovieInfo.css"
 
 // Описую властивості (props), які отримує компонент.
 type PropsTypeMovieOverview = {
@@ -12,12 +13,12 @@ type PropsTypeMovieOverview = {
 const MovieInfo:FC< PropsTypeMovieOverview> = ({genre_ids,overview,label}) => {
 
     return (
-        <div>
-            <h3>{label}</h3>
+        <div  className="movie-info">
+            <h3  className="movie-title" >{label}</h3>
 
             {/*Перевіряю, чи є опис фільму. Якщо є — відображаю його*/}
             {
-                overview &&  <p>{overview}</p>
+                overview &&  <p className="movie-overview" >{overview}</p>
             }
 
             <GenreBadge genre_ids={genre_ids}/>

@@ -1,0 +1,9 @@
+.stars-rating {
+    padding: 5px 15px;
+}
+
+.star {
+    color: #f5a623;
+    font-size: 20px;
+    margin-right: 3px;
+}

@@ -8,6 +8,7 @@ import {useAppDispatch} from "../../redus/hook/useAppDispatch.tsx";
 import {genreSliceActions} from "../../redus/slices/genreSlice.ts";
 import MoviesListCard from "../moviesListCard/MoviesListCard.tsx";
 import SortMovies from "../sortMovies/SortMovies.tsx";
+import "./GenreMovies.css"
 
 const GenreMovies = () => {
     // отримаю параметри запиту з URL
@@ -83,7 +84,7 @@ const GenreMovies = () => {
 
     return (
         <div>
-            <div>
+            <div className="sort-container">
 
                 <SortMovies
                     sort={sort}
@@ -95,17 +96,17 @@ const GenreMovies = () => {
                 />
 
             </div>
-            <h2>
+            <h2 className="genre-title" >
                 {currentGenre ? currentGenre.name + " Movies" : "Loading genre..."}
             </h2>
 
-            <div>
+            <div className="movies-grid" >
                 {
                     sortedMovies.map(movie => (<MoviesListCard key={movie.id} movie={movie}/>))
                 }
             </div>
 
-            <div>
+            <div className="pagination-container" >
                 <PaginationComponent totalPages={totalPages}/>
             </div>
 

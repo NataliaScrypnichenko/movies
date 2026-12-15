@@ -1,5 +1,5 @@
 import {useSearchParams} from "react-router-dom";
-import {useEffect, useState} from "react";
+import { useEffect, useState} from "react";
 import {useAppSelector} from "../../redus/hook/useAppSelector.tsx";
 import {useAppDispatch} from "../../redus/hook/useAppDispatch.tsx";
 import {searchSliceActions} from "../../redus/slices/searchSlise.ts";
@@ -68,19 +68,29 @@ const SearchMovies = () => {
 
     return (
         <div>
+                 <div className="sort-container">
 
-            <SortMovies
-                sort={sort}
-                onToggleSort={() => setSort(!sort)}
-                onSortChange={(order) => {
+                 <SortMovies
+                     sort={sort}
+                     onToggleSort={() => setSort(!sort)}
+                     onSortChange={(order) => {
                     setSortOrderMovies(order);
                     setSort(false);
                 }}
-            />
+                 />
+                 </div>
+
+            <div className="movies-grid" >
 
             <SearchMovie movies={sortedMovies}/>
 
+            </div>
+
+            <div className="pagination-container" >
+
             <PaginationComponent totalPages={totalPages}/>
+
+            </div>
 
         </div>
     );

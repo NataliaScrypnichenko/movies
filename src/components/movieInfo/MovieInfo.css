@@ -1,0 +1,15 @@
+.movie-info {
+    padding: 10px 15px;
+}
+
+.movie-title {
+    font-size: 18px;
+    margin: 5px 0 10px;
+    color: #292b30;
+}
+
+.movie-overview {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #555;
+}

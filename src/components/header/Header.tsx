@@ -4,6 +4,7 @@ import {joiResolver} from "@hookform/resolvers/joi";
 import movieValidator from "../../validators/movie.validator.ts";
 import UserInfo from "../userInfo/UserInfo.tsx";
 import GenreBadge from "../genreBadge/GenreBadge.tsx";
+import './Header.css'
 
 // Описую властивості (props), які повинен отримати компонент.
 interface IFromMovie {
@@ -41,20 +42,20 @@ const Header = () => {
         <div  className="header">
             <UserInfo username="Natalia"/>
 
-            <h1>Discover Movies</h1>
+            <h1 className="header-title">Discover Movies</h1>
 
             <div className="search-container">
                 {/* Створюю форму пошуку та обробляю її відправлення. */}
-                <form onSubmit={handleSubmit(onSearchSubmit)}>
+                <form className="search-form" onSubmit={handleSubmit(onSearchSubmit)}>
 
                     {/* Реєструю поле введення пошукового слова. */}
-                    <input type="text" placeholder="Search..." {...register("query")}/>
+                    <input  className="search-input" type="text" placeholder="Search..." {...register("query")}/>
 
                     {/* Відображаю повідомлення, якщо введені дані неправильні. */}
-                    {errors.query && <p>{errors.query.message}</p>}
+                    {errors.query && <p className="search-error" >{errors.query.message}</p>}
 
                     {/* Створюю кнопку пошуку та блокую її, якщо форма не пройшла перевірку. */}
-                    <button type="submit" disabled={!isValid}>
+                    <button className="search-button" type="submit" disabled={!isValid}>
                         Search
                     </button>
 

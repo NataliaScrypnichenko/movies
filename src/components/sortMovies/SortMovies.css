@@ -1,0 +1,30 @@
+.sort-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    margin: 20px 0;
+}
+.sort-button,
+.sort-option-button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 6px;
+    background-color: #86EFAC;
+    color: #202124;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.sort-button:hover,
+.sort-option-button:hover {
+    background-color: #86EFAC;
+}
+
+.sort-options {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}

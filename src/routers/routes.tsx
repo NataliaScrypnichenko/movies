@@ -10,8 +10,8 @@ import SearchPage from "../containers/SearchPage.tsx";
      {
          path:"/",element:<App/>,children:[
              {index:true,element:<MoviesPage/>},
-             {path:'movie', element:<MoviesPage/>},//всі фільми в картках
-             {path:'movie/:id', element:<MovieDetailsPage />},// пере ход на детальну інформацію про фільм
+             {path:'movie', element:<MoviesPage/>},
+             {path:'movie/:id', element:<MovieDetailsPage />},
              {path: 'genre/:id', element: <GenreMoviesPage/>},
              {path:'search', element:<SearchPage/>}
          ]

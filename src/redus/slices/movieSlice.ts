@@ -3,36 +3,40 @@ import type {IMovie} from "../../models/IMovie.ts";
 import { getMoviesPage} from "../../services/api.service.tsx";
 import type {IResponseMovieBases} from "../../models/IResponseMovieBases.ts";
 
+// Описую тип даних, які будуть зберігатися у стані movieSlice.
 type movieSliceType={
     movies: IMovie[];
     totalPages: number;
     currentPage: number;
     sortOrder: string;
 };
-
+// створюю початковий стан
  const initMovieState:movieSliceType = {
      movies: [],// спочатку фільмів немає.
      totalPages: 0,// кількість сторінок ще невідома
      currentPage: 1,// починаємо з першої сторінки
      sortOrder: ""// сортування ще не вибране.
  };
-//Створюю асинхронну дію loadUsers за допомогою createAsyncThunk.-яка виконує запити до сервера,формує стани pending, fulfilled, rejected та повертає отримані дані або помилку
 
+//Створюю асинхронну дію loadMovies за допомогою createAsyncThunk - яка отримує список фільмів із сервера за номером сторінки.
 export const loadMovies=createAsyncThunk(
     "movieSlice/loadMovies",//
     async (page: number, thunkAPI) => {
         try{
+            // Отримую список фільмів із сервера.
             const movies= await getMoviesPage(page);
-
+           // повертаю успішні отримані дані
             return thunkAPI.fulfillWithValue(movies);
         }
         catch(error){
+            // вивожу помилку в консоль
             console.log(error);
             return thunkAPI.rejectWithValue('some error ');
         }
     }
 );
 
+// створюю  movieSlice який відповідає і зберігає дані
 export const movieSlice = createSlice({
     name: "movieSlice",
     initialState: initMovieState,//початковий стан
@@ -40,11 +44,13 @@ export const movieSlice = createSlice({
     //записує результат у сховище.
     extraReducers: builder =>{
         builder
+            // обробляю запит коли він пройшов успішно
             .addCase(loadMovies.fulfilled, (state, action: PayloadAction<IResponseMovieBases>) => {
                 state.movies = action.payload.results; //записуємо фільми;
-                state.totalPages = Math.min(action.payload.total_pages, 500);;//записуємо загальну кількість сторінок;
+                state.totalPages = Math.min(action.payload.total_pages, 500);//записуємо загальну кількість сторінок;
                 state.currentPage = action.payload.page;//записуємо поточну сторінку.
             })
+            // обробляю помилку і вивожу її в консоль
             .addCase(loadMovies.rejected,(state,action)=>{
                 console.log(state);
                 console.log(action.payload);

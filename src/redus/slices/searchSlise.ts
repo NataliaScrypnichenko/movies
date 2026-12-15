@@ -30,35 +30,39 @@ export const loadSearch = createAsyncThunk(
     "searchSlice/loadSearch",
     async ({query, page}: SearchParamsType, thunkAPI) => {
         try {
+            // Отримую результати пошуку з сервера.
             const movies = await searchMovie(query, page);
-
+            // Повертаю успішно отримані дані.
             return thunkAPI.fulfillWithValue(movies);
         }
         catch (error) {
+            // Виводжу помилку в консоль.
             console.log(error);
             return thunkAPI.rejectWithValue('some error');
         }
     }
 );
 
-// створюю  slice searchSlice
+// Створюю slice searchSlice, який керує станом пошуку фільмів
 export const searchSlice = createSlice({
     name: "searchSlice/loadSearch",
     initialState: initMovieState,
         reducers: {
             clearSearch: (state) => {
-                state.movies = [];  //очищаю картки старого пошуку
-                state.totalPages = 0;  // обнуляю кількість сторінок.
-                state.currentPage = 1;//  повертаю початкову сторінку.
+                state.movies = [];  //Очищаю список попередніх результатів пошуку.
+                state.totalPages = 0;  // Обнуляю загальну кількість сторінок
+                state.currentPage = 1;//  Повертаю номер сторінки до початкового значення.
             }
         },
     extraReducers: builder => {
         builder
+            // Обробляю успішне завершення асинхронного запиту.
             .addCase(loadSearch.fulfilled, (state, action: PayloadAction<IResponseMovieBases>) => {
                 state.movies = action.payload.results;
                 state.totalPages = Math.min(action.payload.total_pages, 500);
                 state.currentPage = action.payload.page;
             })
+            // Обробляю невдале завершення асинхронного запиту.
             .addCase(loadSearch.rejected, (state, action) => {
                 console.log(state);
                 console.log(action.payload);
@@ -66,5 +70,5 @@ export const searchSlice = createSlice({
     }
 });
 
-// // Об'єдную actions зі Slice та асинхронну дію loadMovie
+// Об'єдную actions зі Slice та асинхронну дію loadSearch
 export const searchSliceActions = {...searchSlice.actions, loadSearch};

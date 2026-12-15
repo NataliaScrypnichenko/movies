@@ -1,6 +1,7 @@
 import  {type FC} from "react";
 import {getPosterUrl} from "../../services/api.service.tsx";
 import {Link} from "react-router-dom";
+import "./PosterPreview.css"
 
 // Описую властивості (props), які отримує компонент.
 type PropsTypeMovie={
@@ -14,7 +15,7 @@ const PosterPreview:FC<PropsTypeMovie> = ({ id,poster_path}) => {
     const poster =poster_path ? getPosterUrl(poster_path): null
 
     return (
-        <div>
+        <div className="movie-poster" >
 
             {/*// Перевіряю, чи є постер, і відображаю його.*/}
             {

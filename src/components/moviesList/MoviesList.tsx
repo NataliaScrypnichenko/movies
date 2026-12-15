@@ -6,7 +6,7 @@ import {useAppSelector} from "../../redus/hook/useAppSelector.tsx";
 import {useAppDispatch} from "../../redus/hook/useAppDispatch.tsx";
 import {movieSliceActions} from "../../redus/slices/movieSlice.ts";
 import SortMovies from "../sortMovies/SortMovies.tsx";
-
+import './MoviesList..css'
 
 export const MoviesList = () => {
 
@@ -54,9 +54,9 @@ export const MoviesList = () => {
     });
 
     return (
-        <div  >
+        <div>
 
-            <div>
+            <div className="sort-container">
 
                 <SortMovies
                     sort={sort}
@@ -69,13 +69,20 @@ export const MoviesList = () => {
 
             </div>
 
-            {
-                sortedMovies.map((movie) =>
-                    <MoviesListCard key={movie.id} movie={movie}/>
-                )
-            }
+            <div className="movies-grid" >
+
+                 {
+                    sortedMovies.map((movie) =>
+                         <MoviesListCard key={movie.id} movie={movie}/>
+                    )
+                 }
+            </div>
+
+            <div className="pagination-container">
 
             <PaginationComponent totalPages={totalPages}/>
+
+            </div>
 
         </div>
     );

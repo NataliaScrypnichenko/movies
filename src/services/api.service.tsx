@@ -10,7 +10,7 @@ export const baseUrl='https://api.themoviedb.org/3'
 //вивести постери, тому що вони беруться з іншої адреса
 export const basePosterUrl="https://image.tmdb.org/t/p/w500"
 
-
+// Створюю екземпляр Axios для запитів до TMDB API з базовою адресою та заголовками авторизації.
 export const apiService = axios.create({
     baseURL:baseUrl,
     headers:{
@@ -18,12 +18,6 @@ export const apiService = axios.create({
         'Authorization': `Bearer ${token}`,
     },
 });
-
-//отримаємо всі фільми
-export const getMovie = async (): Promise<IResponseMovieBases> => {
-    const {data} = await apiService.get<IResponseMovieBases>(`/discover/movie/`);
-    return data;
-};
 
 //Отримаю фільми з конкретної сторінки  //{data:{results}}
 export const getMoviesPage = async (page: number): Promise<IResponseMovieBases>  => {

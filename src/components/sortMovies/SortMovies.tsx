@@ -1,4 +1,6 @@
+import "./SortMovies.css"
 
+// Описую властивості (props), які повинен отримати компонент.
 type PropsType = {
     sort: boolean;
     onToggleSort: () => void;
@@ -7,20 +9,20 @@ type PropsType = {
 
 const SortMovies = ({sort, onToggleSort, onSortChange}: PropsType) => {
     return (
-        <div>
+        <div className="sort-container">
             {/* Кнопка відкриття та закриття списку */}
-            <button onClick={onToggleSort}>
+            <button className="sort-button" onClick={onToggleSort}>
                 Sort
             </button>
 
             {sort && (
-                <div>
+                <div  className="sort-options">
                     {/* Показую варіанти сортування, якщо список відкритий */}
-                    <button onClick={() => onSortChange("desc")}>
+                    <button className="sort-option-button" onClick={() => onSortChange("desc")}>
                         descending
                     </button>
 
-                    <button onClick={() => onSortChange("asc")}>
+                    <button className="sort-option-button" onClick={() => onSortChange("asc")}>
                         ascending
                     </button>
                 </div>

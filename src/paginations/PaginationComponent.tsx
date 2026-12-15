@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router-dom";
+import "./PaginationComponent.css"
 
 // Описую props, через які отримую загальну кількість сторінок.
 type PropsType = {
@@ -17,9 +18,10 @@ const PaginationComponent = ({totalPages}: PropsType) => {
     // console.log(totalPages);
 
     return (
-        <div>
-            <button
-                // Вимикаю кнопку Prev, якщо перебуваю на першій сторінці.
+        <div className="pagination-container">
+
+                {/*// Вимикаю кнопку Prev, якщо перебуваю на першій сторінці.*/}
+            <button className="pagination-button"
                 disabled={currentPage === 1}
                 onClick={() => {
                     setQuery({
@@ -30,9 +32,9 @@ const PaginationComponent = ({totalPages}: PropsType) => {
                 Prev
             </button>
 
-            <button
-               // Вимикаю кнопку Next, якщо сторінок немає
-                // або я вже перебуваю на останній сторінці.
+               {/*// Вимикаю кнопку Next, якщо сторінок немає*/}
+               {/* // або я вже перебуваю на останній сторінці.*/}
+            <button   className="pagination-button"
                 disabled={totalPages === 0 || currentPage >= totalPages}
                 onClick={() => {
                     if (currentPage < totalPages) {

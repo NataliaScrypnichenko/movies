@@ -3,6 +3,7 @@ import {useEffect} from "react";
 import {useAppSelector} from "../../redus/hook/useAppSelector.tsx";
 import {useAppDispatch} from "../../redus/hook/useAppDispatch.tsx";
 import {genreSliceActions} from "../../redus/slices/genreSlice.ts";
+import "./GenreBadge.css"
 
 // Описую властивості (props), які повинен отримати компонент.
 type PropsType = {
@@ -40,11 +41,10 @@ const GenreBadge = ({genre_ids}: PropsType) => {
     };
 
     return (
-        <div>
+        <div className={genre_ids ? "movie-genres" : "genres-list"}>
 
             {
                 currentGenres.map(genre => (
-
                     // Якщо є genre_ids, показую назву жанру.
                     genre_ids ? <span key={genre.id}> {genre.name} </span>
 

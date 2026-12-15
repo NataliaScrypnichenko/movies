@@ -1,0 +1,12 @@
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #86EFAC;
+    color: #202124;
+    font-size: 20px;
+    font-weight: bold;
+}

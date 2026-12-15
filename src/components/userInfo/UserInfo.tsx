@@ -1,4 +1,5 @@
 import type {FC} from "react";
+import './UserInfo.css'
 
 // Описую властивості (props), які повинен отримати компонент.
 type PropsType = {
@@ -9,7 +10,7 @@ type PropsType = {
 const UserInfo: FC<PropsType> = ({username}) => {
 
     return (
-        <div>
+        <div className="user-avatar" >
             {/*charAt(0) — отримує перший символ імені.toUpperCase() — перетворює його на велику літеру.*/}
             {
                 username.charAt(0).toUpperCase()

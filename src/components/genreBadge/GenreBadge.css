@@ -1,0 +1,34 @@
+.genres-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.genre-link {
+    padding: 7px 14px;
+    border: 1px solid #86EFAC;
+    border-radius: 20px;
+    color: #86EFAC;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.genre-link:hover {
+    background-color: #D1D5DB;
+    color: #D1D5DB;
+}
+
+.movie-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.genre-name {
+    padding: 5px 10px;
+    border-radius: 15px;
+    background-color: #e9e1ce;
+    color: #45413a;
+    font-size: 12px;
+}
