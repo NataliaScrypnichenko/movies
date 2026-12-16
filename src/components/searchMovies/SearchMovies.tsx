@@ -32,7 +32,7 @@ const SearchMovies = () => {
     // Виконую пошук, коли змінюється запит або сторінка
     useEffect(() => {
 
-        // Якщо пошукового запиту немає, очищаємо результати
+        // Якщо пошукового запиту немає, очищаю результа
         if (!query) {
             dispatch(searchSliceActions.clearSearch());
             return;

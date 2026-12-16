@@ -5,7 +5,7 @@ import MovieDetailsPage from "../containers/MovieDetailsPage.tsx";
 import GenreMoviesPage from "../containers/GenreMoviesPage.tsx";
 import SearchPage from "../containers/SearchPage.tsx";
 
-
+// Створила маршрутизатор і налаштувала маршрути для переходу між сторінками
  export const routes =createBrowserRouter([
      {
          path:"/",element:<App/>,children:[// головна сторінка
@@ -16,4 +16,4 @@ import SearchPage from "../containers/SearchPage.tsx";
              {path:'search', element:<SearchPage/>}// сторінка пошуку
          ]
      },
-])
+]);

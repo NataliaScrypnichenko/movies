@@ -41,14 +41,14 @@ export const movieSlice = createSlice({
     name: "movieSlice",
     initialState: initMovieState,//початковий стан
     reducers: {},
-    //записує результат у сховище.
+    //записую результат у сховище.
     extraReducers: builder =>{
         builder
             // обробляю запит коли він пройшов успішно
             .addCase(loadMovies.fulfilled, (state, action: PayloadAction<IResponseMovieBases>) => {
-                state.movies = action.payload.results; //записуємо фільми;
-                state.totalPages = Math.min(action.payload.total_pages, 500);//записуємо загальну кількість сторінок;
-                state.currentPage = action.payload.page;//записуємо поточну сторінку.
+                state.movies = action.payload.results; //записую фільми;
+                state.totalPages = Math.min(action.payload.total_pages, 500);//Записую кількість сторінок, але не більше 500.
+                state.currentPage = action.payload.page;//Записую номер поточної сторінки.
             })
             // обробляю помилку і вивожу її в консоль
             .addCase(loadMovies.rejected,(state,action)=>{

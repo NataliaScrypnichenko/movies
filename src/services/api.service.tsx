@@ -3,12 +3,14 @@ import type {IResponseMovieBases} from "../models/IResponseMovieBases.ts";
 import type {IMovieDetails} from "../models/IMovieDetails.ts";
 import type {IResponseGenreBases} from "../models/IResponseGenreBases.ts";
 
+// Отримую токен доступу до TMDB API зі змінної середовища.
 export const token=import.meta.env.VITE_TMDB_TOKEN;
 
-export const baseUrl='https://api.themoviedb.org/3'
+// Вказую базову URL-адресу TMDB API.
+export const baseUrl='https://api.themoviedb.org/3';
 
-//вивести постери, тому що вони беруться з іншої адреса
-export const basePosterUrl="https://image.tmdb.org/t/p/w500"
+// Створюю базову адресу для отримання постерів фільмів.
+export const basePosterUrl="https://image.tmdb.org/t/p/w500";
 
 // Створюю екземпляр Axios для запитів до TMDB API з базовою адресою та заголовками авторизації.
 export const apiService = axios.create({
@@ -19,31 +21,32 @@ export const apiService = axios.create({
     },
 });
 
-//Отримаю фільми з конкретної сторінки  //{data:{results}}
-export const getMoviesPage = async (page: number): Promise<IResponseMovieBases>  => {
+// Створюю асинхронну функцію для отримання списку фільмів за номером сторінки.
+export const getMoviesPage = async (page: number):
+    Promise<IResponseMovieBases>  => {
     const {data} = await apiService.get<IResponseMovieBases>(`/discover/movie?page=${page}`);
     return data
 };
 
-// вивести постери то бто картини
+// Створюю функцію для формування повної URL-адреси постера фільму.
 export const getPosterUrl =  (poster_path: string)=> {
     return  basePosterUrl + poster_path;
 };
 
-// получити окремий фільм
+// Створюю асинхронну функцію для отримання детальної інформації про фільм за його ID.
 export const getMovieById = async (id:number):Promise<IMovieDetails> => {
     const {data} =await apiService.get<IMovieDetails>(`/movie/${id}`);
     return data;
 
 };
 
-//отримати жари
+// Створюю асинхронну функцію для отримання списку всіх жанрів фільмів.
 export const getGenresMovie = async (): Promise<IResponseGenreBases> => {
     const {data} = await apiService.get<IResponseGenreBases>('/genre/movie/list');
     return data;
 };
 
-// Отримати фільми за конкретним жанром
+// Створюю асинхронну функцію для отримання списку фільмів за ID жанру та номером сторінки.
 export const getMoviesByGenre = async (id: number,page:number):
     Promise<IResponseMovieBases> => {
     const {data} = await apiService.get<IResponseMovieBases>
@@ -51,8 +54,9 @@ export const getMoviesByGenre = async (id: number,page:number):
     return data;
 };
 
-//Тут Axios сам формує URL
-export const searchMovie = async (query: string, page:number): Promise<IResponseMovieBases> => {
+// Створюю асинхронну функцію для пошуку фільмів за назвою та номером сторінки.
+export const searchMovie = async (query: string, page:number):
+    Promise<IResponseMovieBases> => {
     const {data} = await apiService.get<IResponseMovieBases>
     ( `/search/movie?query=${query}&page=${page}`);
     return data;

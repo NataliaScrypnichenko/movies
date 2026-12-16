@@ -15,7 +15,7 @@ const initGenreState: initGenreStateType = {
 // Створюю асинхронну дію для завантаження жанрів.
 export const loadGenre = createAsyncThunk(
     "genreSlice/loadGenre",
-    // отримую всі жанри.
+    // отримую всі жанри. _ не передаю параметри, оскільки для отримання жанрів вони не потрібні.
     async (_, thunkAPI) => {
         try {
             // Отримую список жанрів із сервера.

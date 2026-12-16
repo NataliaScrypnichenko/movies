@@ -86,27 +86,46 @@ const GenreMovies = () => {
         <div>
             <div className="sort-container">
 
+                {/* Відображаю компонент SortMovies та передаю йому три props для керування сортуванням. */}
                 <SortMovies
+
+                    // Передаю поточний стан меню сортування:
+                    // false — меню закрите, true — меню відкрите.
                     sort={sort}
+
+                    // Передаю функцію, яка змінює стан меню на протилежний:
+                    // якщо меню закрите — відкриває його, якщо відкрите — закриває.
                     onToggleSort={() => setSort(!sort)}
+
+                    // Передаю функцію, яка отримує вибраний напрямок сортування.
                     onSortChange={(order) => {
+
+                        // Зберігаю вибраний напрямок сортування у стані sortOrderMovies.
                         setSortOrderMovies(order);
+
+                        // Закриваю меню після вибору напрямку сортування.
                         setSort(false);
                     }}
                 />
 
             </div>
             <h2 className="genre-title" >
+                {/* Перевіряю, чи знайдено поточний жанр за його, кщо жанр знайден  то відображаю його назву та слово Movies.
+                  Якщо жанр ще не завантажено або не знайдено то відображаю повідомлення Loading genre... */}
                 {currentGenre ? currentGenre.name + " Movies" : "Loading genre..."}
             </h2>
 
             <div className="movies-grid" >
+                {/* Перебираю масив відсортованих фільмів та для кожного створюю картку MoviesListCard.
+                     Передаю унікальний ID фільму як key та об'єкт фільму через prop movie. */}
                 {
                     sortedMovies.map(movie => (<MoviesListCard key={movie.id} movie={movie}/>))
                 }
             </div>
 
             <div className="pagination-container" >
+                {/* Відображаю компонент PaginationComponent та передаю йому через prop totalPages
+                   загальну кількість сторінок та отриману з Redux Store. */}
                 <PaginationComponent totalPages={totalPages}/>
             </div>
 

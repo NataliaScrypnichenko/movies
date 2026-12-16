@@ -1,5 +1,6 @@
 import type {IGenre} from "./IGenre.ts";
 
+// Описую структуру фільму, який отримую зі списку, пошуку або за жанром.
 export interface IMovieDetails {
     adult: boolean;
     backdrop_path: string | null;

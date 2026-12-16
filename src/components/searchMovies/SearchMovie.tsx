@@ -11,6 +11,8 @@ type PropsType = {
 const SearchMovie: FC<PropsType> = ({movies}) => {
     return (
         <div>
+            {/* Перебираю масив фільмів та для кожного створюю картку MoviesListCard.
+                Передаю унікальний ID фільму як key та об'єкт фільму через prop movie. */}
             {movies.map((movie) =>
                 <MoviesListCard key={movie.id} movie={movie}/>
             )}

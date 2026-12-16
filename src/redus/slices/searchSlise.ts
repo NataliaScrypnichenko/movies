@@ -3,13 +3,13 @@ import {createAsyncThunk, createSlice, type PayloadAction} from "@reduxjs/toolki
 import {searchMovie} from "../../services/api.service.tsx";
 import type {IResponseMovieBases} from "../../models/IResponseMovieBases.ts";
 
-// Параметри для пошуку фільмів
+// Описую параметри, які отримує функція пошуку фільмів.
 type SearchParamsType = {
     query: string;
     page: number;
 };
 
-// Тип стану пошуку
+// Описую тип даних, які будуть зберігатися у стані searchSlice.
 type searchSliceType = {
     movies: IMovie[];
     totalPages: number;
@@ -17,7 +17,7 @@ type searchSliceType = {
     sortOrder: string;
 };
 
-// Початковий стан
+// Створюю початковий стан пошуку.
 const initMovieState: searchSliceType = {
     movies: [],
     totalPages: 0,
@@ -25,7 +25,7 @@ const initMovieState: searchSliceType = {
     sortOrder: ""
 };
 
-// формую асинхронну дію loadSearch за допомогою createAsyncThunk - формує запит до сервера
+// Створюю асинхронну дію loadSearch за допомогою createAsyncThunk, яка виконує запит до сервера для пошуку фільмів.
 export const loadSearch = createAsyncThunk(
     "searchSlice/loadSearch",
     async ({query, page}: SearchParamsType, thunkAPI) => {
@@ -56,11 +56,11 @@ export const searchSlice = createSlice({
         },
     extraReducers: builder => {
         builder
-            // Обробляю успішне завершення асинхронного запиту.
+            // Обробляю успішне завершення асинхронного запиту..
             .addCase(loadSearch.fulfilled, (state, action: PayloadAction<IResponseMovieBases>) => {
-                state.movies = action.payload.results;
-                state.totalPages = Math.min(action.payload.total_pages, 500);
-                state.currentPage = action.payload.page;
+                state.movies = action.payload.results;// Записую знайдені фільми.
+                state.totalPages = Math.min(action.payload.total_pages, 500);// Записую кількість сторінок, але не більше 500.
+                state.currentPage = action.payload.page;// Записую номер поточної сторінки.
             })
             // Обробляю невдале завершення асинхронного запиту.
             .addCase(loadSearch.rejected, (state, action) => {
@@ -70,5 +70,5 @@ export const searchSlice = createSlice({
     }
 });
 
-// Об'єдную actions зі Slice та асинхронну дію loadSearch
+//Об'єдную синхронні actions зі Slice та асинхронну дію loadSearch.
 export const searchSliceActions = {...searchSlice.actions, loadSearch};

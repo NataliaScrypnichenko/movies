@@ -1,3 +1,4 @@
+// Описую структуру фільму.
 export interface IMovie {
     adult: boolean;
     backdrop_path: string;

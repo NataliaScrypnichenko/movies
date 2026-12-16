@@ -7,7 +7,6 @@ import "./MoviesListCard.css"
 
 //// Описую властивості компонента.
 type MoviePropsType = {
-    // id: number,
     movie: IMovie;
 };
 
