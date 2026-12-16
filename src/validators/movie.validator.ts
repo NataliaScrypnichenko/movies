@@ -15,3 +15,4 @@ const movieValidator=Joi.object({
 
 });
 export default movieValidator;
+

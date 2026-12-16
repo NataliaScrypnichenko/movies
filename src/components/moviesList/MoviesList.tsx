@@ -105,3 +105,4 @@ export const MoviesList = () => {
 };
 
 export default MoviesList;
+

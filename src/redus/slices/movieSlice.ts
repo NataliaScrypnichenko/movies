@@ -63,3 +63,4 @@ export const movieSlice = createSlice({
 export const movieSliceActions={
     ...movieSlice.actions,loadMovies
 };
+

@@ -20,3 +20,4 @@ export interface IMovieDetails {
     tagline: string;
     status: string;
 }
+

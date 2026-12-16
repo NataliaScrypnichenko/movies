@@ -10,6 +10,7 @@ type PropsType = {
     genre_ids?: number[];
 };
 
+
 const GenreBadge = ({genre_ids}: PropsType) => {
 
     // Отримую масив жанрів із Redux.

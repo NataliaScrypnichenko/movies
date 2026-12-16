@@ -52,3 +52,4 @@ const PaginationComponent = ({totalPages}: PropsType) => {
 };
 
 export default PaginationComponent;
+

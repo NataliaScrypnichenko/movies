@@ -61,3 +61,4 @@ export const searchMovie = async (query: string, page:number):
     ( `/search/movie?query=${query}&page=${page}`);
     return data;
 };
+

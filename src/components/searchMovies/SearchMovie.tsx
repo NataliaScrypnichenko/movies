@@ -21,3 +21,4 @@ const SearchMovie: FC<PropsType> = ({movies}) => {
 };
 
 export default SearchMovie;
+

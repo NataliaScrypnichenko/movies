@@ -72,3 +72,4 @@ export const searchSlice = createSlice({
 
 //Об'єдную синхронні actions зі Slice та асинхронну дію loadSearch.
 export const searchSliceActions = {...searchSlice.actions, loadSearch};
+

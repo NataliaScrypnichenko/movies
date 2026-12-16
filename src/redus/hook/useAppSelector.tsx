@@ -11,3 +11,4 @@ export const useAppSelector =
     // typeof store.getState отримує тип функції, яка повертає весь стан Store.
     // ReturnType отримує тип значення, яке повертає ця функція.
     useSelector.withTypes<ReturnType<typeof store.getState>>();
+

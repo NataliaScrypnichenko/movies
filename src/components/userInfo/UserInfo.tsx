@@ -21,3 +21,4 @@ const UserInfo: FC<PropsType> = ({username}) => {
 };
 
 export default UserInfo;
+

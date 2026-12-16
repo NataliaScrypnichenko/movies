@@ -32,3 +32,4 @@ const PosterPreview:FC<PropsTypeMovie> = ({ id,poster_path}) => {
 };
 
 export default PosterPreview;
+

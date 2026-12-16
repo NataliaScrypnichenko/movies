@@ -36,3 +36,4 @@ const StarsRating: FC<PropsTypeMovieRating> = ({vote_average}) => {
 };
 
 export default StarsRating;
+

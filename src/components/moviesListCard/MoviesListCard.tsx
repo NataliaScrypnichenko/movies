@@ -36,3 +36,4 @@ const MoviesListCard: FC<MoviePropsType> = ({movie}) => {
 };
 
 export default MoviesListCard;
+

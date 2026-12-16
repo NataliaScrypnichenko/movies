@@ -33,3 +33,4 @@ const SortMovies = ({sort, onToggleSort, onSortChange}: PropsType) => {
 
 export default SortMovies;
 
+

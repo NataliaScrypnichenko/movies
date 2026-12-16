@@ -8,3 +8,4 @@ import {store} from "../store/store.ts";
 // то б то у компонентах використовую useAppDispatch замість стандартного useDispatch, щоб не повторювати типізацію.
 export const useAppDispatch =
     useDispatch.withTypes<typeof store.dispatch>();
+

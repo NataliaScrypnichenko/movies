@@ -17,3 +17,4 @@ import SearchPage from "../containers/SearchPage.tsx";
          ]
      },
 ]);
+

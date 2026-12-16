@@ -56,3 +56,4 @@ export const genreSlice = createSlice({
 
 // об'єдную звичайні дії зі Slice та асинхронну дію loadGenre
 export const genreSliceActions = {...genreSlice.actions, loadGenre};
+

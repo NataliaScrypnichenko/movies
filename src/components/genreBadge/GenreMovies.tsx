@@ -134,3 +134,4 @@ const GenreMovies = () => {
 };
 
 export default GenreMovies;
+

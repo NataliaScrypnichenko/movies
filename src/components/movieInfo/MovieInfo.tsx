@@ -27,3 +27,4 @@ const MovieInfo:FC< PropsTypeMovieOverview> = ({genre_ids,overview,label}) => {
 };
 
 export default MovieInfo;
+
