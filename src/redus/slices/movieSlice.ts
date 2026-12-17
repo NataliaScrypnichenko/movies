@@ -36,7 +36,7 @@ export const loadMovies=createAsyncThunk(
     }
 );
 
-// створюю  movieSlice який відповідає і зберігає дані
+// створюю movieSlice який відповідає і зберігає дані
 export const movieSlice = createSlice({
     name: "movieSlice",
     initialState: initMovieState,//початковий стан
