@@ -21,6 +21,7 @@ export const apiService = axios.create({
     },
 });
 
+
 // Створюю асинхронну функцію для отримання списку фільмів за номером сторінки.
 export const getMoviesPage = async (page: number):
     Promise<IResponseMovieBases>  => {
