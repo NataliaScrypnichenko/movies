@@ -58,24 +58,11 @@ export const MoviesList = () => {
 
             <div className="sort-container">
 
-                {/* Відображаю компонент SortMovies та передаю йому три props для керування сортуванням. */}
                 <SortMovies
-
-                    // Передаю поточний стан меню сортування:
-                    // false — меню закрите, true — меню відкрите.
                     sort={sort}
-
-                    // Передаю функцію, яка змінює стан меню на протилежний:
-                    // якщо меню закрите — відкриває його, якщо відкрите — закриває.
                     onToggleSort={() => setSort(!sort)}
-
-                    // Передаю функцію, яка отримує вибраний напрямок сортування.
                     onSortChange={(order) => {
-
-                        // Зберігаю вибраний напрямок сортування у стані sortOrderMovies.
                         setSortOrderMovies(order);
-
-                        // Закриваю меню після вибору напрямку сортування.
                         setSort(false);
                     }}
                 />
@@ -83,8 +70,7 @@ export const MoviesList = () => {
             </div>
 
             <div className="movies-grid" >
-                {/* Перебираю масив відсортованих фільмів та для кожного створюю картку MoviesListCard.
-                     Передаю унікальний ID фільму як key та об'єкт фільму через prop movie. */}
+
                  {
                     sortedMovies.map((movie) =>
                          <MoviesListCard key={movie.id} movie={movie}/>
@@ -94,8 +80,6 @@ export const MoviesList = () => {
 
             <div className="pagination-container">
 
-                {/* Відображаю компонент PaginationComponent та передаю йому через prop totalPages
-                   загальну кількість сторінок, отриману з Redux Store. */}
             <PaginationComponent totalPages={totalPages}/>
 
             </div>
@@ -105,4 +89,3 @@ export const MoviesList = () => {
 };
 
 export default MoviesList;
-
