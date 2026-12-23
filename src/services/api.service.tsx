@@ -59,7 +59,9 @@ export const getMoviesByGenre = async (id: number,page:number):
 export const searchMovie = async (query: string, page:number):
     Promise<IResponseMovieBases> => {
     const {data} = await apiService.get<IResponseMovieBases>
-    ( `/search/movie?query=${query}&page=${page}`);
+        // Передаю параметри пошуку окремо через params тому що axios самостійно кодує спеціальні
+        // символи в URL, ане самостійно міняти адресу.
+    ( "/search/movie", {params:{query:query, page:page}});
     return data;
 };
 
