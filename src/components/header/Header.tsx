@@ -5,6 +5,9 @@ import movieValidator from "../../validators/movie.validator.ts";
 import UserInfo from "../userInfo/UserInfo.tsx";
 import GenreBadge from "../genreBadge/GenreBadge.tsx";
 import './Header.css'
+import {useAppDispatch} from "../../redus/hook/useAppDispatch.tsx";
+import {useEffect} from "react";
+import {genreSliceActions} from "../../redus/slices/genreSlice.ts";
 
 // Описую властивості (props), які повинен отримати компонент.
 interface IFromMovie {
@@ -37,6 +40,16 @@ const Header = () => {
         navigate(`/search?query=${encodeURIComponent(data.query)}`);
     };
 
+
+    // Створюю dispatch для відправлення дій у Redux.
+    const dispatch = useAppDispatch();
+
+     // Завантажую список жанрів при монтуванні Header.
+    useEffect(() => {
+
+        dispatch(genreSliceActions.loadGenre());
+
+    }, [dispatch]);
 
     return (
         <div  className="header">
