@@ -5,14 +5,17 @@
     max-width: 1600px;
     margin: 0 auto;
 }
-.sort-container {
-    display: flex;
-    justify-content: center;
-    margin: 20px 0;
+.loading-message,
+.empty-message {
+    text-align: center;
+    color: #f5f5f5;
+    font-size: 20px;
+    padding: 40px;
 }
 
-.pagination-container {
-    display: flex;
-    justify-content: center;
-    margin: 30px 0;
+.error-message {
+    text-align: center;
+    color: #ff7777;
+    font-size: 18px;
+    padding: 40px;
 }
