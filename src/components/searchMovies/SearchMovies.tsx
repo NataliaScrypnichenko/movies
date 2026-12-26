@@ -1,11 +1,13 @@
 import {useSearchParams} from "react-router-dom";
-import { useEffect, useState} from "react";
+import { useEffect} from "react";
 import {useAppSelector} from "../../redus/hook/useAppSelector.tsx";
 import {useAppDispatch} from "../../redus/hook/useAppDispatch.tsx";
 import {searchSliceActions} from "../../redus/slices/searchSlise.ts";
 import SearchMovie from "./SearchMovie.tsx";
 import PaginationComponent from "../../paginations/PaginationComponent.tsx";
 import SortMovies from "../sortMovies/SortMovies.tsx";
+import {useSortMovies} from "../../redus/hook/useSortMovies.tsx";
+import MoviesList from "../moviesList/MoviesList.tsx";
 
 const SearchMovies = () => {
 
@@ -13,18 +15,14 @@ const SearchMovies = () => {
     const [searchParams] = useSearchParams();
 
     // Отримую пошуковий запит-слово
-    const query = searchParams.get("query") || "";
+    const query =( searchParams.get("query") || "").trim();
 
     // Отримую номер сторінки з URL
     const currentPage = Number(searchParams.get("page") || 1);
 
-    // Отримую кількість сторінок із Redux
-    const totalPages = useAppSelector(state =>
-        state.searchStoreSlice.totalPages);
-
-    // Отримаю знайдені фільми з Redux
-    const movies = useAppSelector(state =>
-        state.searchStoreSlice.movies);
+    // Отримую результати пошуку та стани запиту з Redux.
+        const {movies, totalPages, loading, error} =
+            useAppSelector(state => state.searchStoreSlice);
 
     // Створюю dispatch для відправлення дій до Redux Store.
     const dispatch = useAppDispatch();
@@ -45,53 +43,37 @@ const SearchMovies = () => {
 
     }, [query, currentPage, dispatch]);
 
-    // Зберігаю вибраний напрямок сортування
-    const [sortOrderMovies, setSortOrderMovies] = useState<string>("");
+    // Використовую хук useSortMovies для сортування.
+    const {sortedMovies, sort, onToggleSort, onSortChange} = useSortMovies(movies);
 
-    // Зберігаю напрямок сортування фільмів: desc, asc або початковий порядок.
-    const [sort, setSort] = useState<boolean>(false);
-
-    // Створюю копію масиву фільмів для сортування для того, щоб не змінювати початковий масив у Redux
-        const sortedMovies = [...movies].sort((a, b) => {
-
-            if (sortOrderMovies === "desc") {
-                return b.vote_average - a.vote_average;
-            }
-
-            if (sortOrderMovies === "asc") {
-                return a.vote_average - b.vote_average;
-            }
-
-            return 0;
-        });
-
+    // Якщо пошукового слова немає, то пропоную користувачу ввести назву фільму.
+    if (!query) {
+        return (
+            <p className="empty-message">
+                Please enter a movie title.
+            </p>
+        );
+    };
 
     return (
         <div>
                  <div className="sort-container">
-
-                 <SortMovies
-                     sort={sort}
-                     onToggleSort={() => setSort(!sort)}
-                     onSortChange={(order) => {
-                    setSortOrderMovies(order);
-                    setSort(false);
-                }}
-                 />
+                     <SortMovies sort={sort} onToggleSort={onToggleSort} onSortChange={onSortChange}/>
                  </div>
 
-            <div className="movies-grid" >
+                <div className="movies-grid" >
+                  <SearchMovie movies={sortedMovies}/>
+                 </div>
 
-            <SearchMovie movies={sortedMovies}/>
+                <MoviesList movies={sortedMovies} loading={loading} error={error}/>
 
-            </div>
+                <div className="pagination-container" >
+                   {
+                    !loading && !error && totalPages > 0 &&
+                    <PaginationComponent totalPages={totalPages}/>
+                   }
 
-            <div className="pagination-container" >
-
-            <PaginationComponent totalPages={totalPages}/>
-
-            </div>
-
+                 </div>
         </div>
     );
 };
