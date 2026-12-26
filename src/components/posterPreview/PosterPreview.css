@@ -1,5 +1,15 @@
-.movie-poster {
+.movie-poster img {
     width: 100%;
     height: auto;
     display: block;
+}
+
+.no-poster {
+    min-height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #d1d5db;
+    color: #555;
+    font-size: 16px;
 }

@@ -4,6 +4,7 @@ import PosterPreview from "../posterPreview/PosterPreview.tsx";
 import MovieInfo from "../movieInfo/MovieInfo.tsx";
 import StarsRating from "../starsRating/StarsRating.tsx";
 import "./MoviesListCard.css"
+import {Link} from "react-router-dom";
 
 //// Описую властивості компонента.
 type MoviePropsType = {
@@ -14,24 +15,19 @@ type MoviePropsType = {
 const MoviesListCard: FC<MoviePropsType> = ({movie}) => {
 
     return (
-           <div className="movie-card" >
-            {
-                // Отримую шлях до постера безпосередньо з movie.
-                movie.poster_path &&
-                <PosterPreview poster_path={movie.poster_path} id={movie.id}/>
-            }
+        // Створюю посилання на сторінку детальної інформації про фільм.
+        <Link className="movie-card" to={`/movie/${movie.id}`}>
 
-            {
-                // Передаю рейтинг у компонент зірок.
-                <StarsRating vote_average={movie.vote_average}/>
-            }
+            {/* Відображаю постер або повідомлення про його відсутність. */}
+            <PosterPreview poster_path={movie.poster_path}/>
 
-            {
-                // Виводжу опис і назву та жанри фільму.
-                <MovieInfo overview={movie.overview} label={movie.title} genre_ids={movie.genre_ids}/>
-            }
+            {/* Передаю рейтинг фільму в компонент зірок. */}
+            <StarsRating vote_average={movie.vote_average}/>
 
-           </div>
+            {/* Передаю назву, опис та жанри фільму. */}
+            <MovieInfo overview={movie.overview} label={movie.title} genre_ids={movie.genre_ids}/>
+
+        </Link>
     );
 };
 
