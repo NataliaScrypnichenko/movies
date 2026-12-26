@@ -14,9 +14,6 @@ const PaginationComponent = ({totalPages}: PropsType) => {
    //отримаю номер поточної сторінки з адресного рядка браузера і перетворюю його на число.і перша сторінка по замовчу
     const currentPage = Number(query.get('page') || 1);
 
-    // console.log(currentPage);
-    // console.log(totalPages);
-
     return (
         <div className="pagination-container">
 

@@ -1,50 +1,87 @@
 import {useParams} from "react-router-dom";
 import {useEffect, useState} from "react";
-import type {IMovieDetails} from "../../models/IMovieDetails.ts";
 import {getMovieById} from "../../services/api.service.tsx";
 import PosterPreview from "../posterPreview/PosterPreview.tsx";
-import "./MovieDetails.css"
+import type {IMovieDetails} from "../../models/IMovieDetails.ts";
+import "./MovieDetails.css";
 
 const MovieDetailsComponent = () => {
     // Отримую параметр id з URL за допомогою useParams
     const {id}= useParams();
-    console.log(id);
 
-    // Створюю стан movie для збереження отриманої інформації про фільм.
+    //Створюю стан для детальної інформації про фільм.
     const [movie, setMovie] = useState<IMovieDetails>();
 
-    //створюю стан для постера то б то зберігаю шлях до постера.
-    const [poster, setPoster] = useState< string | null>(null);
+    // Створюю стан для повідомлення про помилку.
+    const [error, setError] = useState<string | null>(null);
 
-    //Отримую детальну інформацію про фільм за його id за допомогою API-запиту
+    // Завантажую детальну інформацію при зміні ID.
     useEffect(() => {
-        if (id){
-            getMovieById(+id)
-                .then(value => {
-                    setMovie(value)
-                    setPoster(value.poster_path)//записує шлях до постера у стан.
-                })
-        }
-    }, [id]);
 
-    // Перевіряю, чи отримані дані. Якщо ні — показую повідомлення про завантаження.
+        // Очищаю попередні дані та помилку.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setMovie(undefined);
+        setError(null);
+        // Створюю змінну для ігнорування застарілої відповіді.
+        let ignore = false;
+
+        if (id) {
+
+            getMovieById(Number(id))
+
+                .then(value => {
+
+                    if (!ignore) {
+                        setMovie(value);
+                    }
+                })
+
+                .catch(() => {
+
+                    if (!ignore) {
+                        setError(
+                            "Failed to load movie details."
+                        );
+                    }
+                });
+
+        } else {
+            setError("Movie ID is missing.");
+        }
+
+        // При зміні ID або виході зі сторінки то ігнорую відповідь попереднього запиту.
+        return () => {
+            ignore = true;
+        };
+
+    }, [id]);
+    // Якщо виникла помилка, відображаю повідомлення.
+    if (error) {
+        return (
+            <p className="error-message" role="alert">
+                {error}
+            </p>
+        );
+    };
+
+    // Якщо дані ще не отримані,то показую повідомлення про завантаження.
     if (!movie) {
-        return <p>Loading...</p>;
+        return (
+            <p className="loading-message">
+                Loading movie details...
+            </p>
+        );
     };
 
     return (
         <div className="movie-details">
 
             <div className="details-poster">
-
-                {/* Перевіряю, чи є шлях до постера, якщо він є то відображаю компонент PosterPreview
-                та передаю йому шлях до постера і ID фільму. */}
+                {/* Отримую шлях до постера безпосередньо з movie. */}
                 {
-                    poster && <PosterPreview poster_path={poster} id={movie.id}/>
+                   <PosterPreview poster_path={movie.poster_path}/>
                 }
-
             </div>
-
 
             <div className="details-info">
 
@@ -87,7 +124,10 @@ const MovieDetailsComponent = () => {
                 <p>
                     <strong>Overview:</strong> {movie.overview || "No description available"}
                 </p>
-
+                {/* Перевіряю значення властивості video та відображаю його текстом. */}
+                <p>
+                    <strong>Video:</strong> {movie.video ? "Yes" : "No"}
+                </p>
                 {/* Отримую назви всіх жанрів за допомогою map()
                 і об'єдную їх в один рядок через кому за допомогою join(). */}
                 <p>
