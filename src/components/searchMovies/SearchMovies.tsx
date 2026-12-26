@@ -3,7 +3,6 @@ import { useEffect} from "react";
 import {useAppSelector} from "../../redus/hook/useAppSelector.tsx";
 import {useAppDispatch} from "../../redus/hook/useAppDispatch.tsx";
 import {searchSliceActions} from "../../redus/slices/searchSlise.ts";
-import SearchMovie from "./SearchMovie.tsx";
 import PaginationComponent from "../../paginations/PaginationComponent.tsx";
 import SortMovies from "../sortMovies/SortMovies.tsx";
 import {useSortMovies} from "../../redus/hook/useSortMovies.tsx";
@@ -59,10 +58,6 @@ const SearchMovies = () => {
         <div>
                  <div className="sort-container">
                      <SortMovies sort={sort} onToggleSort={onToggleSort} onSortChange={onSortChange}/>
-                 </div>
-
-                <div className="movies-grid" >
-                  <SearchMovie movies={sortedMovies}/>
                  </div>
 
                 <MoviesList movies={sortedMovies} loading={loading} error={error}/>
