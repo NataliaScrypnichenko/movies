@@ -36,8 +36,8 @@ const Header = () => {
     // Створюю функцію для обробки пошукового запиту.
     const onSearchSubmit = (data: IFromMovie) => {
 
-        /// Переводжу користувача на сторінку пошуку та передаю введене слово через URL.
-        navigate(`/search?query=${encodeURIComponent(data.query)}`);
+        // Видаляю зайві пробіли та кодую назву для URL.
+        navigate(`/search?query=${encodeURIComponent(data.query.trim())}`);
     };
 
 

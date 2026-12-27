@@ -4,31 +4,38 @@
     flex-wrap: wrap;
     gap: 10px;
 }
-
 .genre-link {
     padding: 7px 14px;
     border: 1px solid #86EFAC;
     border-radius: 20px;
     color: #86EFAC;
     font-size: 14px;
+    text-decoration: none;
     transition: 0.2s;
 }
-
 .genre-link:hover {
-    background-color: #D1D5DB;
+    background-color: #000000;
     color: #D1D5DB;
 }
-
 .movie-genres {
     display: flex;
     flex-wrap: wrap;
     gap: 7px;
 }
-
 .genre-name {
     padding: 5px 10px;
     border-radius: 15px;
     background-color: #e9e1ce;
     color: #45413a;
     font-size: 12px;
+}
+.genres-loading-message {
+    text-align: center;
+    color: #f5f5f5;
+    font-size: 16px;
+}
+.genres-error-message {
+    text-align: center;
+    color: #ff7777;
+    font-size: 16px;
 }

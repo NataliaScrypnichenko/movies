@@ -1,6 +1,16 @@
+.genre-movies {
+    width: 100%;
+    box-sizing: border-box;
+}
 .genre-title {
     text-align: center;
     color: #86EFAC;
     font-size: 28px;
+    margin: 25px 0;
+}
+.genre-error-message {
+    text-align: center;
+    color: #ff7777;
+    font-size: 18px;
     margin: 25px 0;
 }

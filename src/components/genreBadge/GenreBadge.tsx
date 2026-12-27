@@ -43,7 +43,7 @@ const GenreBadge = ({genre_ids}: PropsType) => {
                     genre_ids ? <span key={genre.id}> {genre.name} </span>
 
                                 // Якщо genre_ids немає, створюю посилання.
-                              : <Link key={genre.id} to={"/genre/" + genre.id}> {genre.name} </Link>
+                              : <Link  className="genre-link" key={genre.id} to={"/genre/" + genre.id}> {genre.name} </Link>
                 ))
             }
 

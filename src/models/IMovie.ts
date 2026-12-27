@@ -1,7 +1,7 @@
 // Описую структуру фільму.
 export interface IMovie {
     adult: boolean;
-    backdrop_path: string | null;//допомагає правильно враховувати відсутність постера
+    backdrop_path: string | null;//Описую шлях до фонового зображення фільму,то якщо зображення відсутнє, отримую null.
     genre_ids: number[];
     id: number;
     title: string;
@@ -9,7 +9,7 @@ export interface IMovie {
     original_title: string;
     overview: string;
     popularity: number;
-    poster_path: string | null; //допомагає правильно враховувати відсутність постера
+    poster_path: string | null; //Описую шлях до постера фільму, якщо постер відсутній, отримую null.
     release_date: string;
     video: boolean;
     vote_average: number;

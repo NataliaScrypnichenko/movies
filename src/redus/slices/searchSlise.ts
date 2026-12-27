@@ -85,6 +85,8 @@ export const searchSlice = createSlice({
                 state.totalPages = Math.min(action.payload.total_pages, 500);// Записую кількість сторінок, але не більше 500.
 
                 state.currentPage = action.payload.page;// Записую номер поточної сторінки.
+
+                state.requestId = null;  // Очищаю ідентифікатор завершеного запиту.
             })
             // Обробляю невдале завершення пошукового запиту.
             .addCase(loadSearch.rejected, (state, action) => {

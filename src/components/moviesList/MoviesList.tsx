@@ -36,15 +36,13 @@ export const MoviesList = ({movies,loading, error}:PropsType) => {
     };
 
     return (
-        <div>
-            <div className="sort-container">
+        <div  className="movies-grid">
                 {
                     // Перебираю масив фільмів та створюю картку для кожного фільму.
                     movies.map(movie =>
                         <MoviesListCard key={movie.id} movie={movie}/>
                     )
                 }
-            </div>
         </div>
     );
 };

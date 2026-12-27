@@ -93,6 +93,9 @@ export const movieSlice = createSlice({
                 if (state.requestId !== action.meta.requestId) {
                     return;
                 }
+                // Встановлюю false, оскільки завантаження, завершилося, хоча й виникла помилка
+                state.loading = false;
+
                 // Перевіряю тип отриманого повідомлення.
                 if (typeof action.payload === "string") {
                     state.error = action.payload;// Записую отримане повідомлення.

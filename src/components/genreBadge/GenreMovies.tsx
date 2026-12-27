@@ -1,4 +1,4 @@
-import {useEffect, } from "react";
+import {useEffect } from "react";
 import {useParams, useSearchParams} from "react-router-dom";
 import PaginationComponent from "../../paginations/PaginationComponent.tsx";
 import {useAppSelector} from "../../redus/hook/useAppSelector.tsx";
@@ -65,22 +65,23 @@ const GenreMovies = () => {
 
 
     return (
-        <div>
-            <div className="sort-container">
-                {/* Відображаю компонент SortMovies та передаю йому три props для керування сортуванням. */}
-                <SortMovies sort={sort} onToggleSort={onToggleSort} onSortChange={onSortChange}/>
-            </div>
+        <div className="genre-movies">
+
+            {/* Відображаю компонент керування сортуванням. */}
+            <SortMovies sort={sort} onToggleSort={onToggleSort} onSortChange={onSortChange}/>
+
 
             <h2 className="genre-title"> {genreTitle} </h2>
 
             {/* Повідомляю про помилку завантаження жанрів. */}
             {
-                genresError && <p className="error-message"> {genresError} </p>
+                genresError && <p className="genre-error-message"> {genresError} </p>
             }
 
             {/* Передаю отримані з Redux фільми. */}
             <MoviesList movies={sortedMovies} loading={loading} error={error}/>
 
+            {/* Відображаю пагінацію після успішного завантаження фільмів. */}
             {
                 !loading && !error && totalPages > 0 &&
                 <PaginationComponent totalPages={totalPages}/>
